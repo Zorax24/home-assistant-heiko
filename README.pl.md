@@ -8,6 +8,28 @@ To **niestandardowa integracja Home Assistant**, a nie dodatek Supervisor. Odbie
 
 **Wydanie: 0.6.0.** Rzeczywista komunikacja i wybrane operacje zapisu zostały potwierdzone na jednej pompie HEIKO Thermal 9 z W600: odczyt aktualnych pomiarów, zmiana trybu z potwierdzeniem przez ponowny odczyt ustawień i późniejsza reakcja pompy. Nie oznacza to sprawdzenia wszystkich parametrów ani osobnego testu sprzętowego pakietu 0.6.0. Katalog pochodzi z adaptera HEIKO dla ioBroker i nie jest listą zgodności certyfikowaną przez producenta. Inne sterowniki i wersje oprogramowania mogą nie obsługiwać wszystkich parametrów. [Szczegóły testów i ograniczenia — po angielsku](docs/verification.md).
 
+## Zrzuty ekranu panelu
+
+Rzeczywisty interfejs Home Assistant Core 2026.9.4 z integracją 0.6.0 i wyeksportowanym panelem. **Wszystkie wartości są symulowanymi przykładami, a nie danymi z rzeczywistego urządzenia ani zalecanymi ustawieniami.** Przekazywanie do chmury jest wyłączone w tej izolowanej demonstracji. Rozwiń obrazy poniżej, aby zobaczyć pełne widoki ustawień i pomiarów.
+
+### Przegląd i sterowanie
+
+![Przegląd i sterowanie](docs/images/pl-overview.png)
+
+<details>
+<summary>Ustawienia i ostrzeżenia serwisowe</summary>
+
+![Ustawienia i ostrzeżenia serwisowe](docs/images/pl-settings.png)
+
+</details>
+
+<details>
+<summary>Pomiary i diagnostyka</summary>
+
+![Pomiary i diagnostyka](docs/images/pl-measurements.png)
+
+</details>
+
 ## Szybki start i instalacja
 
 ### Dodaj repozytorium w HACS

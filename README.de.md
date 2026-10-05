@@ -8,6 +8,28 @@ Eine **Custom Integration**, kein Supervisor-Add-on beziehungsweise App. Sie emp
 
 **Release: 0.6.0.** **Echte Kommunikation und einzelne Schreibvorgänge sind an einer HEIKO Thermal 9 mit W600 bestätigt:** aktuelle Messwerte, ein Moduswechsel mit frischer Rücklesebestätigung und eine anschließende Reaktion der Wärmepumpe wurden beobachtet. Das bestätigt die geprüften Funktionen einer Anlage, nicht jeden Parameter oder einen gesonderten Hardwaretest des Pakets 0.6.0. Der Katalog stammt aus einem HEIKO-ioBroker-Adapter; das ist keine vom Hersteller geprüfte Kompatibilitätsliste. Nicht jeder Regler und jede Firmware muss alle Parameter unterstützen. Siehe [Prüfungen und Grenzen](docs/verification.de.md).
 
+## Dashboard-Bilder
+
+Echte Oberfläche von Home Assistant Core 2026.9.4 mit Integration 0.6.0 und ihrem exportierten Dashboard. **Alle Werte sind simulierte Beispiele, keine Live-Gerätedaten und keine empfohlenen Einstellungen.** Die Cloud-Weiterleitung ist in dieser isolierten Demo aus. Die aufklappbaren Bilder unten zeigen die vollständige Einstellungs- und Messwertansicht.
+
+### Übersicht und Bedienung
+
+![Übersicht und Bedienung](docs/images/de-overview.png)
+
+<details>
+<summary>Einstellungen und Servicehinweise</summary>
+
+![Einstellungen und Servicehinweise](docs/images/de-settings.png)
+
+</details>
+
+<details>
+<summary>Messwerte und Diagnose</summary>
+
+![Messwerte und Diagnose](docs/images/de-measurements.png)
+
+</details>
+
 ## Sprachen
 
 Deutsch, Englisch und Polnisch sind für Einrichtung, Optionen, Entitätsnamen/Auswahlwerte, Meldungen und Dashboard-Exporte enthalten. Home Assistant verwendet für voreingestellte Entitätsnamen die Systemsprache; eigene Namen bleiben erhalten. Für ein polnisches Dashboard bei `heiko_w600.export_dashboard` die Sprache `pl` wählen. Bestehende Dashboards enthalten feste Bezeichnungen und werden nicht automatisch ersetzt. Übersetzungen folgen dem [offiziellen HA-Mechanismus](https://developers.home-assistant.io/docs/internationalization/custom_integration/).

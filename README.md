@@ -8,6 +8,28 @@ A **custom integration**, not a Supervisor app/add-on. It receives W600 TCP data
 
 **Release: 0.6.0.** **Physical communication and selected writes have been confirmed on a HEIKO Thermal 9 with W600:** live measurements, a mode change with fresh settings readback, and a subsequent heat-pump response were observed. This confirms the tested functions on one installation; it is not acceptance of every parameter or a separate hardware test of the 0.6.0 package. The catalog originates from a HEIKO ioBroker adapter; this is not a manufacturer-certified compatibility list. Do not assume another controller or firmware supports every parameter. See [verification and limitations](docs/verification.md).
 
+## Dashboard screenshots
+
+Actual Home Assistant Core 2026.9.4 interface with the 0.6.0 integration and its exported dashboard. **All values are simulated examples, not live device data or recommended settings.** Cloud forwarding is disabled in this isolated demo. Open the expandable images below to see the full settings and measurements views.
+
+### Overview and controls
+
+![Overview and controls](docs/images/en-overview.png)
+
+<details>
+<summary>Settings and service warnings</summary>
+
+![Settings and service warnings](docs/images/en-settings.png)
+
+</details>
+
+<details>
+<summary>Measurements and diagnosis</summary>
+
+![Measurements and diagnosis](docs/images/en-measurements.png)
+
+</details>
+
 ## Languages
 
 English, German and Polish are included for setup, options, entity labels/choices, messages and dashboard exports. Home Assistant uses its system language for default entity names; explicit custom names are preserved. Choose `pl` in the `heiko_w600.export_dashboard` action for a Polish dashboard. Existing dashboards have static labels and are not replaced automatically. Translation files follow the [official HA mechanism](https://developers.home-assistant.io/docs/internationalization/custom_integration/).
