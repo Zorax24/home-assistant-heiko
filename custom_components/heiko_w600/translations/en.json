@@ -4,14 +4,15 @@
     "step": {
       "user": {
         "title": "HEIKO W600",
-        "description": "Set up a W600 listener, upstream proxy, and catalog-backed controls including service settings. Writes require an active W600 connection and fresh CMD02 readback. Default host and ports are reference values; setup does not test either endpoint. Manufacturer forwarding defaults to enabled for compatibility; choose deliberately. Service and protection parameters require qualified knowledge.",
+        "description": "Set up a W600 listener, upstream proxy, and catalog-backed controls including service settings. Writes require an active W600 connection and fresh CMD02 readback. Default host and ports are reference values; setup does not test either endpoint. Manufacturer forwarding defaults to enabled for compatibility; choose deliberately. Service and protection parameters require qualified knowledge. Choose whether to create a separate dashboard. Existing dashboards are never overwritten.",
         "data": {
           "listen_host": "Local listener address",
           "listen_port": "Local TCP port",
           "upstream_host": "MyHeatPump server",
           "upstream_port": "MyHeatPump TCP port",
           "stale_seconds": "Maximum data age (seconds)",
-          "upstream_enabled": "MyHeatPump forwarding"
+          "upstream_enabled": "MyHeatPump forwarding",
+          "auto_dashboard": "Create dashboard automatically (once)"
         }
       }
     },
@@ -22,7 +23,8 @@
       "invalid_upstream_host": "Enter an IP address or valid host name for the upstream.",
       "invalid_upstream_port": "Enter a TCP port from 1 to 65535 for the upstream.",
       "invalid_stale_seconds": "Enter a whole number of seconds from 30 to 3600.",
-      "invalid_upstream_enabled": "Choose On or Off."
+      "invalid_upstream_enabled": "Choose On or Off.",
+      "invalid_auto_dashboard": "Choose On or Off."
     },
     "abort": {
       "already_configured": "Only one HEIKO W600 config entry is supported per Home Assistant instance."
@@ -2500,14 +2502,15 @@
     "step": {
       "init": {
         "title": "HEIKO W600",
-        "description": "Change transport and freshness settings. Saving reloads this integration. Entity IDs, device associations and the cloud forwarding selection are preserved.",
+        "description": "Change transport and freshness settings. Saving reloads this integration. Entity IDs, device associations and the cloud forwarding selection are preserved. Choose whether to create a separate dashboard. Existing dashboards are never overwritten.",
         "data": {
           "listen_host": "Local listener address",
           "listen_port": "Local TCP port",
           "upstream_host": "MyHeatPump server",
           "upstream_port": "MyHeatPump TCP port",
           "stale_seconds": "Maximum data age (seconds)",
-          "upstream_enabled": "MyHeatPump forwarding"
+          "upstream_enabled": "MyHeatPump forwarding",
+          "auto_dashboard": "Create dashboard automatically (once)"
         }
       }
     },
@@ -2518,7 +2521,8 @@
       "invalid_upstream_host": "Enter an IP address or valid host name for the upstream.",
       "invalid_upstream_port": "Enter a TCP port from 1 to 65535 for the upstream.",
       "invalid_stale_seconds": "Enter a whole number of seconds from 30 to 3600.",
-      "invalid_upstream_enabled": "Choose On or Off."
+      "invalid_upstream_enabled": "Choose On or Off.",
+      "invalid_auto_dashboard": "Choose On or Off."
     }
   },
   "services": {
@@ -2593,6 +2597,12 @@
     },
     "concurrent_cloud_write": {
       "message": "A concurrent manufacturer write interrupted the request."
+    }
+  },
+  "issues": {
+    "dashboard_creation_failed": {
+      "title": "Automatic dashboard could not be created",
+      "description": "The integration continues to receive data. A separate dashboard could not be created automatically. Use the Generate heat-pump dashboard action (heiko_w600.export_dashboard) to create a dashboard manually. Existing dashboards remain unchanged. An incomplete creation is not retried automatically, to protect user edits."
     }
   }
 }

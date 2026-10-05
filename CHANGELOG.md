@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0
+
+- Automatically create one separate, editable sidebar dashboard after entity setup, in the HA system language (English, German or Polish; other languages fall back to English).
+- Add a default-enabled setup/options checkbox. Preserve opt-out during legacy options edits, entity IDs, catalog/protocol definitions and cloud choice.
+- Use the already-loaded HA Lovelace collection, avoiding raw storage edits and duplicate collection instances. Choose a free address when a user dashboard occupies the default path.
+- Persist creation intent and completion. Preserve edited dashboards across reloads, updates and cold restarts; respect deliberate deletion. Failed/incomplete creation never overwrites user content and offers a translated Repairs warning with manual-export fallback.
+- Keep the export action unchanged and leave created dashboards on integration removal. No pump commands or production deployment are performed by this feature or its tests.
+- Add real Home Assistant tests for all three languages, sidebar registration, restart persistence, collisions, opt-out, renamed/disabled entities, user edits/deletion and nonfatal adapter/save failures.
+
+Deutsch: Dashboard wird nach der Einrichtung einmalig automatisch angelegt. Eigene Dashboards, Änderungen und bewusstes Löschen bleiben erhalten; abschaltbare Option und verständliche Fehlerhinweise ergänzt.
+Polski: Po konfiguracji panel jest tworzony automatycznie i jednorazowo. Zachowano istniejące panele, własne zmiany i celowe usunięcie; dodano opcję wyłączenia i czytelne ostrzeżenia.
+
 ## 0.6.0
 
 - Add Polish (`pl`) translations for setup/options, all entities and catalog choices, status/error messages, actions and complete dashboard export including service/protection warnings.

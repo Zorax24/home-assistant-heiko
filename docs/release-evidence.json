@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "source_baseline": "complete 0.4.0; source files verified against its installation archive",
-  "unit_loopback_tests": 63,
+  "unit_loopback_tests": 65,
   "local_real_ha_core": "2026.9.4",
   "real_ha_registered_entities": 176,
   "translations": [
@@ -21,7 +21,15 @@
     "legacy select alias via actual HA service with synthetic write recorder",
     "all six binary sensors: on/off/unavailable and DE/EN/PL state translations",
     "Polish default system-language dashboard export",
-    "no HEIKO blocking-I/O warnings during setup/export"
+    "no HEIKO blocking-I/O warnings during setup/export",
+    "automatic dashboard creation in all three languages",
+    "dashboard sidebar visibility and registry resolution",
+    "collision-safe creation",
+    "dashboard opt-out and later enable",
+    "preserved user edits and deletion",
+    "dashboard persistence across cold HA restart",
+    "nonfatal adapter and dashboard-save failures with translated Repairs warning",
+    "preserved content saved concurrently during first dashboard creation"
   ],
   "secret_scan": {
     "tool": "Gitleaks 8.30.1",
@@ -39,8 +47,8 @@
   "hacs_install": "not validated; default-list inclusion and Brands submission not completed",
   "brands_submission": false,
   "install_archive": {
-    "files": 26,
-    "sha256": "eb3d36989d6881c6f0ffcd01f5cffadc1c2cb2204dc6df2e09b2feda0b20575e",
+    "files": 28,
+    "sha256": "fd05b3206cef64d755d290a78dc57f0d720a1ee4da040a55679b024f95046912",
     "reproducible_from_fresh_checkout": "Checked by release CI"
   },
   "hassfest": "Official Home Assistant hassfest action is required by release CI",
@@ -63,6 +71,16 @@
       "cloud-disabled hardware operation"
     ],
     "source": "Reviewed local live-test report, final parameter comparison and Home Assistant history; private exports excluded",
-    "release_0_6_0_archive_hardware_acceptance": "not performed"
+    "release_0_7_0_archive_hardware_acceptance": "not performed"
+  },
+  "local_frontend_verification": {
+    "ha_core": "2026.9.4",
+    "method": "Chromium browser with separate loopback-only demo; synthetic data; no production system or heat pump",
+    "scope": [
+      "automatically registered Heat pump sidebar link",
+      "automatically created Overview view with actual integration entities",
+      "All settings view with service warning",
+      "Measurements and diagnosis view"
+    ]
   }
 }

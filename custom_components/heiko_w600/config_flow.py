@@ -116,7 +116,11 @@ def validate_config(user_input: Mapping[str, Any]) -> dict[str, str | int | bool
     if type(user_input.get("upstream_enabled", True)) is not bool:
         raise ConfigFlowValidationError("invalid_upstream_enabled")
 
+    if type(user_input.get("auto_dashboard", True)) is not bool:
+        raise ConfigFlowValidationError("invalid_auto_dashboard")
+
     return {
+        "auto_dashboard": user_input.get("auto_dashboard", True),
         "upstream_enabled": user_input.get("upstream_enabled", True),
         CONF_LISTEN_HOST: _normalize_host(
             user_input.get(CONF_LISTEN_HOST), "invalid_listen_host"
@@ -153,6 +157,7 @@ CONFIG_SCHEMA = vol.Schema(
         vol.Required(CONF_UPSTREAM_PORT, default=str(DEFAULT_UPSTREAM_PORT)): str,
         vol.Required(CONF_STALE_SECONDS, default=str(DEFAULT_STALE_SECONDS)): str,
         vol.Required("upstream_enabled", default=True): bool,
+        vol.Required("auto_dashboard", default=True): bool,
     }
 )
 
@@ -208,6 +213,8 @@ class HeikoOptionsFlow(config_entries.OptionsFlowWithReload):
             else:
                 if "upstream_enabled" not in user_input:
                     data["upstream_enabled"] = self.config_entry.options.get("upstream_enabled", self.config_entry.data.get("upstream_enabled", True))
+                if "auto_dashboard" not in user_input:
+                    data["auto_dashboard"] = self.config_entry.options.get("auto_dashboard", self.config_entry.data.get("auto_dashboard", True))
                 return self.async_create_entry(title="", data={**self.config_entry.options, **data})
         current = {**self.config_entry.data, **self.config_entry.options}
         schema_fields = {vol.Required(key, default=str(value)): str
@@ -216,5 +223,6 @@ class HeikoOptionsFlow(config_entries.OptionsFlowWithReload):
                                         CONF_UPSTREAM_HOST, CONF_UPSTREAM_PORT,
                                         CONF_STALE_SECONDS)}
         schema_fields[vol.Required("upstream_enabled", default=current.get("upstream_enabled", True))] = bool
+        schema_fields[vol.Required("auto_dashboard", default=current.get("auto_dashboard", True))] = bool
         schema = vol.Schema(schema_fields)
         return self.async_show_form(step_id="init", data_schema=schema, errors=errors)

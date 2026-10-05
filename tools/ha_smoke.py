@@ -46,6 +46,8 @@ async def main():
                             unique_id="heiko_w600_single_instance", version=1, minor_version=1,
                             source="user", discovery_keys=MappingProxyType({}), subentries_data=[])
         try:
+            from homeassistant.components import lovelace
+            assert await lovelace.async_setup(hass, {"lovelace":{"mode":"storage"}})
             assert await async_setup_component(hass, DOMAIN, {})
             await hass.config_entries.async_add(entry)
             await hass.async_block_till_done()
@@ -55,6 +57,13 @@ async def main():
             assert coordinator._upstream_writer is None
             entities = [item for item in er.async_get(hass).entities.values() if item.config_entry_id == entry.entry_id]
             assert len(entities) == 176, len(entities)
+            auto = hass.data["lovelace"].dashboards["heiko-heat-pump"]
+            auto_config = await auto.async_load(False)
+            assert len(auto_config["views"]) == 3 and auto_config["title"] == "Heat pump"
+            assert auto.config["show_in_sidebar"] is True and auto.config["require_admin"] is False
+            rows = [row for view in auto_config["views"] for card in view["cards"] for row in card.get("entities", [])]
+            assert rows and all(row["entity"] in {item.entity_id for item in entities} for row in rows)
+
             cloud_entity = next(item for item in entities if item.unique_id.endswith("_upstream_enabled"))
             assert cloud_entity.original_name == "MyHeatPump forwarding", cloud_entity.original_name
             assert hass.states.get(cloud_entity.entity_id).state == "off"

@@ -204,7 +204,7 @@ class ConfigValidationTests(unittest.TestCase):
         self.assertEqual(config["listen_port"], 89)
         self.assertEqual(config["stale_seconds"], 3600)
         self.assertEqual(set(config), {
-            "upstream_enabled",
+            "upstream_enabled", "auto_dashboard",
             "listen_host",
             "listen_port",
             "upstream_host",
@@ -323,6 +323,8 @@ def _run(awaitable: object) -> object:
 class _FakeEntry:
     def __init__(self, entry_id: str) -> None:
         self.entry_id = entry_id
+        self.data = {}
+        self.options = {}
 
 
 class _FakeConfigEntries:

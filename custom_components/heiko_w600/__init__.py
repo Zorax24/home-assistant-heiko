@@ -61,6 +61,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await coordinator.async_stop()
         raise
 
+    from .dashboard_install import async_ensure_dashboard
+    await async_ensure_dashboard(hass, entry)
+
     return True
 
 

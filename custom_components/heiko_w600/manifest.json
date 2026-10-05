@@ -11,5 +11,8 @@
   "issue_tracker": "https://github.com/Zorax24/home-assistant-heiko/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.6.0"
+  "version": "0.7.0",
+  "after_dependencies": [
+    "lovelace"
+  ]
 }

@@ -4,14 +4,15 @@
     "step": {
       "user": {
         "title": "HEIKO W600",
-        "description": "Skonfiguruj odbiornik W600, przekazywanie do serwera producenta i sterowanie parametrami z katalogu, w tym ustawieniami serwisowymi. Zapis wymaga aktywnego połączenia z W600 i potwierdzenia przez świeży odczyt CMD02. Domyślny adres i porty są wartościami referencyjnymi; konfiguracja nie sprawdza żadnego z połączeń. Dla zachowania zgodności przekazywanie do producenta jest domyślnie włączone; wybierz tę opcję świadomie. Parametry serwisowe i zabezpieczeń wymagają fachowej wiedzy.",
+        "description": "Skonfiguruj odbiornik W600, przekazywanie do serwera producenta i sterowanie parametrami z katalogu, w tym ustawieniami serwisowymi. Zapis wymaga aktywnego połączenia z W600 i potwierdzenia przez świeży odczyt CMD02. Domyślny adres i porty są wartościami referencyjnymi; konfiguracja nie sprawdza żadnego z połączeń. Dla zachowania zgodności przekazywanie do producenta jest domyślnie włączone; wybierz tę opcję świadomie. Parametry serwisowe i zabezpieczeń wymagają fachowej wiedzy. Wybierz, czy utworzyć osobny panel. Istniejące panele nigdy nie są nadpisywane.",
         "data": {
           "listen_host": "Lokalny adres odbiornika",
           "listen_port": "Lokalny port TCP",
           "upstream_host": "Serwer MyHeatPump",
           "upstream_port": "Port TCP MyHeatPump",
           "stale_seconds": "Maksymalny wiek danych (sekundy)",
-          "upstream_enabled": "Przekazywanie do MyHeatPump"
+          "upstream_enabled": "Przekazywanie do MyHeatPump",
+          "auto_dashboard": "Utwórz panel automatycznie (jednorazowo)"
         }
       }
     },
@@ -22,7 +23,8 @@
       "invalid_upstream_host": "Wprowadź adres IP lub prawidłową nazwę hosta serwera producenta.",
       "invalid_upstream_port": "Wprowadź port TCP serwera producenta od 1 do 65535.",
       "invalid_stale_seconds": "Wprowadź całkowitą liczbę sekund od 30 do 3600.",
-      "invalid_upstream_enabled": "Wybierz Włączone lub Wyłączone."
+      "invalid_upstream_enabled": "Wybierz Włączone lub Wyłączone.",
+      "invalid_auto_dashboard": "Wybierz Włączone lub Wyłączone."
     },
     "abort": {
       "already_configured": "Obsługiwany jest tylko jeden wpis konfiguracji HEIKO W600 w danej instancji Home Assistant."
@@ -2500,14 +2502,15 @@
     "step": {
       "init": {
         "title": "HEIKO W600",
-        "description": "Zmień ustawienia połączenia i aktualności danych. Zapisanie przeładowuje tę integrację. Identyfikatory encji, przypisania urządzeń i wybór przekazywania do chmury zostają zachowane.",
+        "description": "Zmień ustawienia połączenia i aktualności danych. Zapisanie przeładowuje tę integrację. Identyfikatory encji, przypisania urządzeń i wybór przekazywania do chmury zostają zachowane. Wybierz, czy utworzyć osobny panel. Istniejące panele nigdy nie są nadpisywane.",
         "data": {
           "listen_host": "Lokalny adres odbiornika",
           "listen_port": "Lokalny port TCP",
           "upstream_host": "Serwer MyHeatPump",
           "upstream_port": "Port TCP MyHeatPump",
           "stale_seconds": "Maksymalny wiek danych (sekundy)",
-          "upstream_enabled": "Przekazywanie do MyHeatPump"
+          "upstream_enabled": "Przekazywanie do MyHeatPump",
+          "auto_dashboard": "Utwórz panel automatycznie (jednorazowo)"
         }
       }
     },
@@ -2518,7 +2521,8 @@
       "invalid_upstream_host": "Wprowadź adres IP lub prawidłową nazwę hosta serwera producenta.",
       "invalid_upstream_port": "Wprowadź port TCP serwera producenta od 1 do 65535.",
       "invalid_stale_seconds": "Wprowadź całkowitą liczbę sekund od 30 do 3600.",
-      "invalid_upstream_enabled": "Wybierz Włączone lub Wyłączone."
+      "invalid_upstream_enabled": "Wybierz Włączone lub Wyłączone.",
+      "invalid_auto_dashboard": "Wybierz Włączone lub Wyłączone."
     }
   },
   "services": {
@@ -2593,6 +2597,12 @@
     },
     "concurrent_cloud_write": {
       "message": "Równoczesny zapis producenta przerwał żądanie."
+    }
+  },
+  "issues": {
+    "dashboard_creation_failed": {
+      "title": "Nie udało się automatycznie utworzyć panelu",
+      "description": "Integracja nadal odbiera dane. Nie udało się automatycznie utworzyć osobnego panelu. Użyj akcji generowania panelu pompy ciepła (heiko_w600.export_dashboard), aby utworzyć panel ręcznie. Istniejące panele pozostają bez zmian. Niekompletne tworzenie nie jest automatycznie ponawiane, aby chronić zmiany użytkownika."
     }
   }
 }

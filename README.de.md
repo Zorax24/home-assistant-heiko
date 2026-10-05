@@ -6,7 +6,7 @@
 
 Eine **Custom Integration**, kein Supervisor-Add-on beziehungsweise App. Sie empfängt W600-TCP-Daten direkt in Home Assistant, stellt Messwerte und den vollständigen Referenz-Parameterkatalog bereit und kann die Verbindung optional an MyHeatPump weiterleiten. Dafür sind kein eigener Serverdienst und keine Anmeldung mit einem Cloud-Konto nötig.
 
-**Release: 0.6.0.** **Echte Kommunikation und einzelne Schreibvorgänge sind an einer HEIKO Thermal 9 mit W600 bestätigt:** aktuelle Messwerte, ein Moduswechsel mit frischer Rücklesebestätigung und eine anschließende Reaktion der Wärmepumpe wurden beobachtet. Das bestätigt die geprüften Funktionen einer Anlage, nicht jeden Parameter oder einen gesonderten Hardwaretest des Pakets 0.6.0. Der Katalog stammt aus einem HEIKO-ioBroker-Adapter; das ist keine vom Hersteller geprüfte Kompatibilitätsliste. Nicht jeder Regler und jede Firmware muss alle Parameter unterstützen. Siehe [Prüfungen und Grenzen](docs/verification.de.md).
+**Release: 0.7.0.** **Echte Kommunikation und einzelne Schreibvorgänge sind an einer HEIKO Thermal 9 mit W600 bestätigt:** aktuelle Messwerte, ein Moduswechsel mit frischer Rücklesebestätigung und eine anschließende Reaktion der Wärmepumpe wurden beobachtet. Das bestätigt die geprüften Funktionen einer Anlage, nicht jeden Parameter oder einen gesonderten Hardwaretest des Pakets 0.7.0. Der Katalog stammt aus einem HEIKO-ioBroker-Adapter; das ist keine vom Hersteller geprüfte Kompatibilitätsliste. Nicht jeder Regler und jede Firmware muss alle Parameter unterstützen. Siehe [Prüfungen und Grenzen](docs/verification.de.md).
 
 ## Dashboard-Bilder
 
@@ -55,7 +55,7 @@ Kein Supervisor-Add-on-Repository hinzufügen. Für den benutzerdefinierten Weg 
 
 Vorher Home Assistant sichern. Bei einem Update zusätzlich den bisherigen Integrationsordner aufbewahren.
 
-1. [Installations-ZIP herunterladen](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.6.0/heiko_w600-ha-0.6.0.zip) und entpacken.
+1. [Installations-ZIP herunterladen](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.0/heiko_w600-ha-0.7.0.zip) und entpacken.
 2. Den enthaltenen Ordner `custom_components/heiko_w600` nach `/config/custom_components/` auf deinem Home-Assistant-Rechner kopieren.
 3. Home Assistant neu starten. Dann [HEIKO W600 hinzufügen](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) anklicken oder **Einstellungen → Geräte & Dienste → Integration hinzufügen** verwenden.
 
@@ -65,7 +65,7 @@ Danach liegt die Datei unter `/config/custom_components/heiko_w600/manifest.json
 
 1. In der Einrichtung `0.0.0.0` und TCP-Port `8899` belassen, sofern der Port frei ist. Bewusst wählen, ob an MyHeatPump weitergeleitet werden soll.
 2. Im W600 als Ziel seiner bestehenden TCP-Client-Verbindung die **aus seinem LAN/VPN erreichbare Adresse von Home Assistant** und Port `8899` beziehungsweise den gewählten Port eintragen. Das bisherige W600-Ziel vorher sichern.
-3. Auf aktuelle Messwerte und Einstellungen warten und danach [das Dashboard erstellen](#eigenes-dashboard-erstellen).
+3. Auf aktuelle Messwerte und Einstellungen warten und danach das automatisch erstellte Dashboard öffnen.
 
 Der W600 baut die Verbindung auf. `0.0.0.0` ist niemals seine Zieladresse; HA-Webport `8123` gehört zu einem anderen Dienst. **Den Listener nicht ins Internet freigeben.** Das konfigurierbare Hersteller-Referenzziel lautet `www.myheatpump.com:18899`. Bei abweichenden Modul-Einstellungen, Docker/VPN oder fehlenden Daten helfen die [Netzwerk- und W600-Details](docs/network.de.md).
 
@@ -84,7 +84,15 @@ Betriebsmodi und Auswahltexte stammen aus dem Katalog. Tatsächliche Verfügbark
 
 Pumpen und Verdichter zeigen **Ein/Aus**. **Nicht verfügbar** bedeutet, dass kein aktueller gültiger Messwert vorliegt, nicht dass das Gerät aus ist. Funktions- und Freigabeschalter beschreiben die Erlaubnis zum Betrieb; sie belegen keinen laufenden Heizbetrieb und keine laufende Pumpe. Bestehende Dashboard-Texte sind statisch: Nach einem Update erneut exportieren, um die neuen Namen zu übernehmen. Eigene Namen bleiben erhalten.
 
-## Eigenes Dashboard erstellen
+## Automatisches Dashboard
+
+Nach der Einrichtung der Integration erscheint ein eigenes Dashboard **Wärmepumpe** in der Seitenleiste: Übersicht, Alle Einstellungen sowie Messwerte und Diagnose. **Dashboard automatisch erstellen (einmalig)** bei der Einrichtung eingeschaltet lassen; die Option lässt sich später in den Integrationsoptionen ausschalten. Verwendet werden deine tatsächlichen aktivierten Entitäten und die HA-Systemsprache (`de`, `en` oder `pl`, sonst Englisch). YAML muss dafür nicht kopiert werden.
+
+Die Erstellung erfolgt einmal pro Integrationseintrag, auch beim ersten Start nach dem Update einer älteren Installation auf 0.7.0. Vorhandene Dashboards werden niemals überschrieben. Ist die Adresse bereits belegt, wird eine freie gewählt. Das neue Dashboard kann normal bearbeitet werden; eigene Änderungen bleiben bei Neustarts und Updates erhalten. Ausschalten der Option löscht kein bereits erstelltes Dashboard. Ein bewusst gelöschtes Dashboard wird nicht automatisch wiederhergestellt. Auch beim Entfernen der Integration bleibt das Dashboard erhalten und kann separat gelöscht werden.
+
+Für eine neue Kopie, eine andere Sprache oder aktualisierte feste Bezeichnungen gibt es den manuellen Export unten. Bei einer unterbrochenen oder fehlgeschlagenen Erstellung erscheint ein Hinweis unter Reparaturen. Dann den Export verwenden; eine automatische Wiederholung ersetzt zum Schutz eigener Änderungen keinen möglicherweise bearbeiteten Inhalt. Ohne Lovelace bleibt der Export verfügbar. Die Erstellung sendet keine Wärmepumpenbefehle und ändert keine Cloud-Einstellungen.
+
+## Manueller Dashboard-Export
 
 1. **Einstellungen → Werkzeuge → Aktionen** öffnen; ältere HA-Versionen nennen den Bereich Entwicklerwerkzeuge.
 2. **Wärmepumpen-Dashboard erzeugen** beziehungsweise `heiko_w600.export_dashboard` auswählen.

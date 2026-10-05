@@ -6,7 +6,7 @@
 
 To **niestandardowa integracja Home Assistant**, a nie dodatek Supervisor. Odbiera dane TCP z modułu W600, udostępnia pomiary i pełny katalog ustawień referencyjnych oraz opcjonalnie przekazuje połączenie do MyHeatPump. Nie wymaga osobnego procesu serwera ani logowania do konta chmurowego.
 
-**Wydanie: 0.6.0.** Rzeczywista komunikacja i wybrane operacje zapisu zostały potwierdzone na jednej pompie HEIKO Thermal 9 z W600: odczyt aktualnych pomiarów, zmiana trybu z potwierdzeniem przez ponowny odczyt ustawień i późniejsza reakcja pompy. Nie oznacza to sprawdzenia wszystkich parametrów ani osobnego testu sprzętowego pakietu 0.6.0. Katalog pochodzi z adaptera HEIKO dla ioBroker i nie jest listą zgodności certyfikowaną przez producenta. Inne sterowniki i wersje oprogramowania mogą nie obsługiwać wszystkich parametrów. [Szczegóły testów i ograniczenia — po angielsku](docs/verification.md).
+**Wydanie: 0.7.0.** Rzeczywista komunikacja i wybrane operacje zapisu zostały potwierdzone na jednej pompie HEIKO Thermal 9 z W600: odczyt aktualnych pomiarów, zmiana trybu z potwierdzeniem przez ponowny odczyt ustawień i późniejsza reakcja pompy. Nie oznacza to sprawdzenia wszystkich parametrów ani osobnego testu sprzętowego pakietu 0.7.0. Katalog pochodzi z adaptera HEIKO dla ioBroker i nie jest listą zgodności certyfikowaną przez producenta. Inne sterowniki i wersje oprogramowania mogą nie obsługiwać wszystkich parametrów. [Szczegóły testów i ograniczenia — po angielsku](docs/verification.md).
 
 ## Zrzuty ekranu panelu
 
@@ -51,7 +51,7 @@ Nie dodawaj repozytorium dodatków Supervisor. Ten sposób nie wymaga obecności
 
 Najpierw utwórz kopię zapasową Home Assistant. Przy aktualizacji zachowaj również poprzedni folder integracji.
 
-1. [Pobierz instalacyjny plik ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.6.0/heiko_w600-ha-0.6.0.zip) i rozpakuj go.
+1. [Pobierz instalacyjny plik ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.0/heiko_w600-ha-0.7.0.zip) i rozpakuj go.
 2. Skopiuj zawarty w nim folder `custom_components/heiko_w600` do `/config/custom_components/` na urządzeniu z Home Assistant.
 3. Uruchom ponownie Home Assistant, a następnie kliknij [Dodaj HEIKO W600](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) lub otwórz **Ustawienia → Urządzenia i usługi → Dodaj integrację**.
 
@@ -63,7 +63,7 @@ Wymagania: Home Assistant od wersji 2026.9.4 (testowano z 2026.9.4), W600 korzys
 
 1. Podczas konfiguracji integracji pozostaw adres nasłuchiwania `0.0.0.0` i port TCP `8899`, jeżeli port jest wolny. Świadomie wybierz, czy chcesz przekazywać dane do MyHeatPump.
 2. W istniejącej konfiguracji klienta TCP modułu W600 ustaw **adres Home Assistant osiągalny z sieci LAN lub VPN modułu** oraz port `8899` albo inny wybrany port. Przed zmianą zapisz poprzedni adres i port docelowy W600.
-3. Poczekaj na aktualne pomiary i ustawienia, następnie utwórz panel zgodnie z instrukcją poniżej.
+3. Poczekaj na aktualne pomiary i ustawienia, następnie otwórz automatycznie utworzony panel.
 
 To **W600 nawiązuje połączenie z Home Assistant**. Adres `0.0.0.0` służy do nasłuchiwania i nigdy nie jest adresem docelowym W600. Port interfejsu WWW HA `8123` obsługuje inną usługę. **Nie udostępniaj portu nasłuchiwania w internecie.** Referencyjny adres producenta to `www.myheatpump.com:18899`; można go zmienić w konfiguracji integracji. [Szczegóły sieci, W600, Docker i VPN — po angielsku](docs/network.md).
 
@@ -87,7 +87,15 @@ Tryby i wartości wyboru pochodzą z katalogu; ich faktyczna dostępność zale�
 
 Stany pomp i sprężarki to **Włączone/Wyłączone**. **Niedostępne** oznacza brak aktualnego poprawnego odczytu, a nie wyłączenie urządzenia. Przełączniki funkcji i zezwoleń określają możliwość pracy; nie potwierdzają, że pompa lub ogrzewanie właśnie pracują.
 
-## Utwórz własny panel
+## Automatyczny panel
+
+Po skonfigurowaniu integracji na pasku bocznym pojawia się osobny panel **Pompa ciepła** z widokami Przegląd, Wszystkie ustawienia oraz Pomiary i diagnostyka. Pozostaw włączoną opcję **Utwórz panel automatycznie (jednorazowo)** podczas konfiguracji; można ją później wyłączyć w opcjach integracji. Panel używa rzeczywistych, włączonych encji i języka systemowego HA (`pl`, `de` lub `en`; pozostałe języki używają angielskiego). Nie trzeba kopiować YAML.
+
+Panel jest tworzony raz dla danego wpisu integracji, również przy pierwszym uruchomieniu po aktualizacji starszej instalacji do 0.7.0. Istniejące panele nigdy nie są nadpisywane. Jeśli adres jest zajęty, wybierany jest wolny. Nowy panel można normalnie edytować; własne zmiany pozostają po restartach i aktualizacjach. Wyłączenie opcji nie usuwa już utworzonego panelu. Usunięty przez użytkownika panel nie jest automatycznie odtwarzany. Po usunięciu integracji panel również pozostaje i można go usunąć osobno.
+
+Aby utworzyć nową kopię, zmienić język lub zaktualizować stałe etykiety, użyj eksportu poniżej. Niekompletne lub nieudane tworzenie powoduje ostrzeżenie w sekcji Naprawy. Wtedy użyj eksportu: automatyczne ponawianie nie zastępuje treści, które użytkownik mógł już zmienić. Bez Lovelace dostępny pozostaje eksport. Tworzenie panelu nie wysyła poleceń do pompy i nie zmienia ustawień chmury.
+
+## Ręczny eksport panelu
 
 1. Otwórz **Narzędzia deweloperskie → Akcje**; nazwa i położenie tego obszaru mogą zależeć od wersji HA.
 2. Wybierz akcję generowania panelu pompy ciepła: `heiko_w600.export_dashboard`.
@@ -142,7 +150,7 @@ Przejrzyj każdy załącznik przed udostępnieniem. Nie publikuj haseł, tokenó
 
 ## Testy, HACS i licencja
 
-Pakiet 0.6.0 przeszedł 63 automatyczne testy jednostkowe i symulacyjne, testy w izolowanym Home Assistant Core 2026.9.4, kontrolę struktury archiwum oraz lokalną kontrolę danych prywatnych. Testy obejmują trzy języki, eksport panelu, zapisywanie opcji chmury i błędy zajętego portu. To nie jest dodatkowy test wszystkich funkcji na fizycznej pompie. [Dokładny zakres i ograniczenia — po angielsku](docs/verification.md).
+Pakiet 0.7.0 przeszedł 65 automatycznych testów jednostkowe i symulacyjne, testy w izolowanym Home Assistant Core 2026.9.4, kontrolę struktury archiwum oraz lokalną kontrolę danych prywatnych. Testy obejmują trzy języki, eksport panelu, zapisywanie opcji chmury i błędy zajętego portu. To nie jest dodatkowy test wszystkich funkcji na fizycznej pompie. [Dokładny zakres i ograniczenia — po angielsku](docs/verification.md).
 
 **Obsługiwany sposób instalacji to ręczna instalacja ZIP.** Repozytorium zawiera `hacs.json` i ma strukturę zgodną z [wymaganiami HACS dla integracji](https://www.hacs.dev/docs/publish/integration/). **Instalacja przez HACS nie została zweryfikowana.** Projekt nie został dodany do domyślnej listy HACS ani Home Assistant Brands. Same metadane i poprawny test Hassfest nie potwierdzają instalacji przez HACS.
 

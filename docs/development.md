@@ -8,7 +8,7 @@ python -m venv .venv
 python -m unittest discover -s tests -v
 python tools/check_project.py
 python build_package.py
-python tools/check_project.py --archive dist/heiko_w600-ha-0.6.0.zip
+python tools/check_project.py --archive dist/heiko_w600-ha-0.7.0.zip
 ```
 
 For the isolated real-HA gate on Linux:
@@ -16,6 +16,7 @@ For the isolated real-HA gate on Linux:
 ```sh
 python -m pip install -r requirements-ha-test.txt
 python tools/ha_smoke.py
+python tools/ha_dashboard_smoke.py
 ```
 
 The smoke script creates a temporary HA configuration directory and loopback listener, disables cloud forwarding explicitly, checks entity translation coverage and listener failure, then tears down its own runtime. It must not be run against a productive HA directory. No W600 or manufacturer host is contacted.

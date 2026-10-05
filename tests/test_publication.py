@@ -61,6 +61,14 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(dashboard["views"][0]["title"],"Przegląd")
         self.assertEqual(build_dashboard("test",[],"unsupported")["title"],"Heat pump")
 
+    def test_dashboard_choice_is_strict_and_defaults_to_enabled(self):
+        self.assertTrue(FLOW.validate_config(_input())['auto_dashboard'])
+        self.assertFalse(FLOW.validate_config(_input(auto_dashboard=False))['auto_dashboard'])
+        for value in ('false', 0, None):
+            with self.assertRaises(FLOW.ConfigFlowValidationError) as error:
+                FLOW.validate_config(_input(auto_dashboard=value))
+            self.assertEqual(error.exception.error_code, 'invalid_auto_dashboard')
+
     def test_catalog_and_protocol_retained_after_line_ending_normalization(self):
         baseline=json.loads((ROOT/'tests/baseline.json').read_text(encoding="utf-8"))
         self.assertEqual(hashlib.sha256((COMPONENT/'parameters.json').read_bytes()).hexdigest(),baseline['catalog_sha256'])
@@ -112,6 +120,12 @@ class PublicationAsyncTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(result['data']['upstream_enabled'])
         self.assertEqual(result['data']['retained_option'],'synthetic')
         self.assertEqual(result['data']['stale_seconds'],240)
+
+    async def test_options_edit_preserves_dashboard_opt_out_without_legacy_input(self):
+        flow=FLOW.HeikoOptionsFlow()
+        flow.config_entry=SimpleNamespace(data=FLOW.validate_config(_input()),options={'auto_dashboard':False})
+        result=await flow.async_step_init(_input(stale_seconds='240'))
+        self.assertFalse(result['data']['auto_dashboard'])
 
     async def test_select_tokens_and_legacy_service_alias_have_same_wire_code(self):
         writes=[]

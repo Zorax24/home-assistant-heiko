@@ -4,14 +4,15 @@
     "step": {
       "user": {
         "title": "HEIKO W600",
-        "description": "Richtet W600-Listener, Upstream-Weiterleitung und schreibbare Katalogparameter einschließlich Serviceeinstellungen ein. Schreiben erfordert eine aktive W600-Verbindung und eine frische CMD02-Rückmeldung. Host und Ports sind Referenzwerte; die Endpunkte werden beim Einrichten nicht getestet. Die Herstellerweiterleitung ist zur Kompatibilität standardmäßig aktiv; bewusst auswählen. Service- und Schutzparameter erfordern Fachkenntnisse.",
+        "description": "Richtet W600-Listener, Upstream-Weiterleitung und schreibbare Katalogparameter einschließlich Serviceeinstellungen ein. Schreiben erfordert eine aktive W600-Verbindung und eine frische CMD02-Rückmeldung. Host und Ports sind Referenzwerte; die Endpunkte werden beim Einrichten nicht getestet. Die Herstellerweiterleitung ist zur Kompatibilität standardmäßig aktiv; bewusst auswählen. Service- und Schutzparameter erfordern Fachkenntnisse. Wähle, ob ein eigenes Dashboard erstellt wird. Vorhandene Dashboards werden niemals überschrieben.",
         "data": {
           "listen_host": "Lokale Empfangsadresse",
           "listen_port": "Lokaler TCP-Port",
           "upstream_host": "MyHeatPump-Server",
           "upstream_port": "MyHeatPump-TCP-Port",
           "stale_seconds": "Maximales Datenalter (Sekunden)",
-          "upstream_enabled": "MyHeatPump-Weiterleitung"
+          "upstream_enabled": "MyHeatPump-Weiterleitung",
+          "auto_dashboard": "Dashboard automatisch erstellen (einmalig)"
         }
       }
     },
@@ -22,7 +23,8 @@
       "invalid_upstream_host": "Gib eine IP-Adresse oder einen gültigen Hostnamen für den Upstream ein.",
       "invalid_upstream_port": "Gib für den Upstream einen TCP-Port von 1 bis 65535 ein.",
       "invalid_stale_seconds": "Gib eine ganze Sekundenzahl von 30 bis 3600 ein.",
-      "invalid_upstream_enabled": "Bitte Ein oder Aus wählen."
+      "invalid_upstream_enabled": "Bitte Ein oder Aus wählen.",
+      "invalid_auto_dashboard": "Bitte Ein oder Aus wählen."
     },
     "abort": {
       "already_configured": "Pro Home-Assistant-Instanz wird nur ein HEIKO-W600-Konfigurationseintrag unterstützt."
@@ -2500,14 +2502,15 @@
     "step": {
       "init": {
         "title": "HEIKO W600",
-        "description": "Verbindung und Datenalter ändern. Beim Speichern wird die Integration neu geladen. Entitäten und Zuordnungen bleiben erhalten.",
+        "description": "Verbindung und Datenalter ändern. Beim Speichern wird die Integration neu geladen. Entitäten und Zuordnungen bleiben erhalten. Wähle, ob ein eigenes Dashboard erstellt wird. Vorhandene Dashboards werden niemals überschrieben.",
         "data": {
           "listen_host": "Lokale Empfangsadresse",
           "listen_port": "Lokaler TCP-Port",
           "upstream_host": "MyHeatPump-Server",
           "upstream_port": "MyHeatPump-TCP-Port",
           "stale_seconds": "Maximales Datenalter (Sekunden)",
-          "upstream_enabled": "MyHeatPump-Weiterleitung"
+          "upstream_enabled": "MyHeatPump-Weiterleitung",
+          "auto_dashboard": "Dashboard automatisch erstellen (einmalig)"
         }
       }
     },
@@ -2518,7 +2521,8 @@
       "invalid_upstream_host": "Gib eine IP-Adresse oder einen gültigen Hostnamen für den Upstream ein.",
       "invalid_upstream_port": "Gib für den Upstream einen TCP-Port von 1 bis 65535 ein.",
       "invalid_stale_seconds": "Gib eine ganze Sekundenzahl von 30 bis 3600 ein.",
-      "invalid_upstream_enabled": "Bitte Ein oder Aus wählen."
+      "invalid_upstream_enabled": "Bitte Ein oder Aus wählen.",
+      "invalid_auto_dashboard": "Bitte Ein oder Aus wählen."
     }
   },
   "services": {
@@ -2593,6 +2597,12 @@
     },
     "concurrent_cloud_write": {
       "message": "Ein gleichzeitiger Hersteller-Schreibauftrag hat die Anfrage unterbrochen."
+    }
+  },
+  "issues": {
+    "dashboard_creation_failed": {
+      "title": "Automatisches Dashboard konnte nicht erstellt werden",
+      "description": "Die Integration empfängt weiterhin Daten. Ein eigenes Dashboard konnte nicht automatisch erstellt werden. Verwende die Aktion Wärmepumpen-Dashboard erzeugen (heiko_w600.export_dashboard), um ein Dashboard manuell anzulegen. Vorhandene Dashboards bleiben erhalten. Eine unvollständige Erstellung wird zum Schutz eigener Änderungen nicht automatisch wiederholt."
     }
   }
 }
