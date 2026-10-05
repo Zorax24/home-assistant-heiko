@@ -48,7 +48,7 @@
   "brands_submission": false,
   "install_archive": {
     "files": 28,
-    "sha256": "fd05b3206cef64d755d290a78dc57f0d720a1ee4da040a55679b024f95046912",
+    "sha256": "0bfaf1ff5b4e20ca55d0d6402bd17572b1c60433fd377bd5e4de8e2f446b4a6b",
     "reproducible_from_fresh_checkout": "Checked by release CI"
   },
   "hassfest": "Official Home Assistant hassfest action is required by release CI",
