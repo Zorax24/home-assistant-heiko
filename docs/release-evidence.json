@@ -102,7 +102,7 @@
     "limitations": [
       "one installation",
       "other writes not tested for this version",
-      "Marketplace UI installed 0.7.0 only"
+      "Marketplace UI update from v0.7.0 to v0.7.1 verified with 0.7.1 files already installed manually"
     ]
   }
 }

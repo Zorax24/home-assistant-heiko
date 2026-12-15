@@ -32,7 +32,9 @@ On one HEIKO Thermal 9 with W600, Core 2026.12.2 loaded the manually installed i
 
 ## [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
-Marketplace still requires `hacs.json`. The Marketplace UI installed 0.7.0. We tested 0.7.1 archive handling in isolated Home Assistant instances and installed the tested code manually on the live system. The Marketplace upgrade to 0.7.1 remains unverified.
+On Home Assistant Core 2026.12.2, the Marketplace UI updated the installed version from v0.7.0 to v0.7.1. After restart the installed files matched the release, all 176 entity IDs and four dashboards were intact, and fresh W600 data arrived.
+
+The system already had manually installed 0.7.1 files before the Marketplace update. The live test covers Marketplace adoption. The isolated upgrade test covers the code change from an unmodified 0.7.0 installation.
 
 Upgrading HEIKO 0.7.0 on Core 2026.9.4 to 0.7.1 on 2026.11.0 and 2026.12.2 preserved the config entry, all 176 entity IDs including a rename, and an edited dashboard. The test used isolated HA storage and a local source archive. It did not exercise HACS data migration or a physical heat pump.
 

@@ -2,15 +2,15 @@
 
 # HEIKO W600 für Home Assistant
 
-**Vibe-coded:** Dieses Projekt wurde mit KI-Coding-Assistenten entwickelt. Automatisierte Prüfungen ersetzen keine fachliche Prüfung und keinen Test mit deiner tatsächlichen Wärmepumpe. Siehe [Prüfungen und Grenzen](docs/verification.de.md).
+Das W600-Modul deiner HEIKO-Wärmepumpe sendet Temperaturen, Betriebszustände und Einstellungen direkt an Home Assistant. Im Dashboard siehst du zum Beispiel Vorlauf und Rücklauf und kannst die Heizkurve anpassen, sofern dein Regler das unterstützt.
 
-Eine **Custom Integration**, kein Supervisor-Add-on beziehungsweise App. Sie empfängt W600-TCP-Daten direkt in Home Assistant, stellt Messwerte und den vollständigen Referenz-Parameterkatalog bereit und kann die Verbindung optional an MyHeatPump weiterleiten. Dafür sind kein eigener Serverdienst und keine Anmeldung mit einem Cloud-Konto nötig.
+Für den lokalen Betrieb brauchst du Home Assistant ab 2026.9.4 und eine TCP-Verbindung vom W600 zu Home Assistant. Wenn du die Hersteller-App weiter nutzen möchtest, aktiviere die Weiterleitung an MyHeatPump.
 
-**Version 0.7.1.** An einer HEIKO Thermal 9 mit W600 haben wir aktuelle Messwerte und die Änderung der Displaybeleuchtung geprüft. Bei beiden Schreibvorgängen erschien „Bestätigt“ erst nach der passenden Rückmeldung des Reglers. Welche weiteren Parameter verfügbar sind, hängt von Regler und Firmware ab. Siehe [Prüfungen und Grenzen](docs/verification.de.md).
+[Installation](#installation) · [Wärmepumpe verbinden](#wärmepumpe-verbinden) · [Updates](#updates) · [Fehlerbehebung](#fehlerbehebung-und-support)
 
-## Dashboard-Bilder
+## Dashboard
 
-Echte Oberfläche von Home Assistant Core 2026.9.4 mit Integration 0.6.0 und ihrem exportierten Dashboard. **Alle Werte sind simulierte Beispiele, keine Live-Gerätedaten und keine empfohlenen Einstellungen.** Die Cloud-Weiterleitung ist in dieser isolierten Demo aus. Die aufklappbaren Bilder unten zeigen die vollständige Einstellungs- und Messwertansicht.
+Die Bilder zeigen simulierte Messwerte und Beispieleinstellungen aus Version 0.6.0 unter Home Assistant 2026.9.4.
 
 ### Übersicht und Bedienung
 
@@ -29,10 +29,6 @@ Echte Oberfläche von Home Assistant Core 2026.9.4 mit Integration 0.6.0 und ihr
 ![Messwerte und Diagnose](docs/images/de-measurements.png)
 
 </details>
-
-## Sprachen
-
-Deutsch, Englisch und Polnisch sind für Einrichtung, Optionen, Entitätsnamen/Auswahlwerte, Meldungen und Dashboard-Exporte enthalten. Home Assistant verwendet für voreingestellte Entitätsnamen die Systemsprache; eigene Namen bleiben erhalten. Für ein polnisches Dashboard bei `heiko_w600.export_dashboard` die Sprache `pl` wählen. Bestehende Dashboards enthalten feste Bezeichnungen und werden nicht automatisch ersetzt. Übersetzungen folgen dem [offiziellen HA-Mechanismus](https://developers.home-assistant.io/docs/internationalization/custom_integration/).
 
 ## Installation
 
@@ -67,11 +63,11 @@ Danach liegt die Datei unter `/config/custom_components/heiko_w600/manifest.json
 
 Der W600 baut die Verbindung auf. `0.0.0.0` ist niemals seine Zieladresse; HA-Webport `8123` gehört zu einem anderen Dienst. **Den Listener nicht ins Internet freigeben.** Das konfigurierbare Hersteller-Referenzziel lautet `www.myheatpump.com:18899`. Bei abweichenden Modul-Einstellungen, Docker/VPN oder fehlenden Daten helfen die [Netzwerk- und W600-Details](docs/network.de.md).
 
-Voraussetzungen: Home Assistant ab 2026.9.4 (geprüft mit 2026.9.4, 2026.11.0, 2026.12.2), ein W600 mit dem Referenz-TCP-Protokoll und eine funktionierende LAN-/VPN-Route. Für die ZIP-Installation ist zusätzlich Dateizugriff auf das HA-Konfigurationsverzeichnis nötig. Bedienelemente werden erst mit aktuellen, geprüften Einstellungen verfügbar.
+Für die manuelle Installation benötigst du Zugriff auf das Konfigurationsverzeichnis. Die Bedienelemente werden aktiv, sobald der Regler gültige Einstellungen übermittelt.
 
 ## Funktionen und tägliche Bedienung
 
-- Vorlauf-, Rücklauf-, Außen- und Warmwassertemperatur, Verdichter- und Pumpenzustände sowie weitere zugeordnete Messwerte. Unbekannte, ungültige oder veraltete Werte werden nicht erfunden.
+- Temperaturen für Vorlauf, Rücklauf, Außenluft und Warmwasser sowie Betriebszustände von Verdichter und Pumpen. Welche Sensoren Werte liefern, hängt von der Anlage ab.
 - **128 benannte Katalogparameter**, davon **125 schreibbare Bedienelemente** und drei nur lesbare Versionswerte. Die Entitätszahl einer Installation kann wegen Registry-Einstellungen abweichen; sie ist keine Kompatibilitätszusage.
 - Alltag: Ein/Aus, Betriebsmodus, Raum- und Warmwasser-Sollwerte und Heizkurvenverschiebung. **Alle Einstellungen** enthält zusätzlich Service- und Schutzparameter. Diese beeinflussen unter anderem Frostschutz, elektrische Lasten, Legionellenfunktion, Ventile, Pumpen und Estrichtrocknung. Vor Änderungen eine fachkundige Person hinzuziehen. Referenzgrenzen beweisen nicht, dass ein Wert für dein Gerät sicher ist.
 - **Messwerte abfragen / Einstellungen abfragen** senden ausdrücklich Leseanfragen und setzen keine Parameter.
@@ -82,13 +78,17 @@ Betriebsmodi und Auswahltexte stammen aus dem Katalog. Tatsächliche Verfügbark
 
 Pumpen und Verdichter zeigen **Ein/Aus**. **Nicht verfügbar** bedeutet, dass kein aktueller gültiger Messwert vorliegt, nicht dass das Gerät aus ist. Funktions- und Freigabeschalter beschreiben die Erlaubnis zum Betrieb; sie belegen keinen laufenden Heizbetrieb und keine laufende Pumpe. Bestehende Dashboard-Texte sind statisch: Nach einem Update erneut exportieren, um die neuen Namen zu übernehmen. Eigene Namen bleiben erhalten.
 
+## Sprachen
+
+Die Integration unterstützt Deutsch, Englisch und Polnisch. Die Systemsprache bestimmt die Standardnamen der Entitäten. Eigene Namen bleiben erhalten. Für ein Dashboard in einer anderen Sprache wähle beim Export `de`, `en` oder `pl`.
+
 ## Automatisches Dashboard
 
-Nach der Einrichtung der Integration erscheint ein eigenes Dashboard **Wärmepumpe** in der Seitenleiste: Übersicht, Alle Einstellungen sowie Messwerte und Diagnose. **Dashboard automatisch erstellen (einmalig)** bei der Einrichtung eingeschaltet lassen; die Option lässt sich später in den Integrationsoptionen ausschalten. Verwendet werden deine tatsächlichen aktivierten Entitäten und die HA-Systemsprache (`de`, `en` oder `pl`, sonst Englisch). YAML muss dafür nicht kopiert werden.
+Mit der Option **Dashboard automatisch erstellen (einmalig)** erscheint **Wärmepumpe** in der Seitenleiste. Die drei Ansichten **Übersicht**, **Alle Einstellungen** und **Messwerte und Diagnose** verwenden deine aktivierten Entitäten und die Systemsprache von Home Assistant.
 
-Die Erstellung erfolgt einmal pro Integrationseintrag, auch beim ersten Start nach dem Update einer älteren Installation auf 0.7.0. Vorhandene Dashboards werden niemals überschrieben. Ist die Adresse bereits belegt, wird eine freie gewählt. Das neue Dashboard kann normal bearbeitet werden; eigene Änderungen bleiben bei Neustarts und Updates erhalten. Ausschalten der Option löscht kein bereits erstelltes Dashboard. Ein bewusst gelöschtes Dashboard wird nicht automatisch wiederhergestellt. Auch beim Entfernen der Integration bleibt das Dashboard erhalten und kann separat gelöscht werden.
+Home Assistant legt das Dashboard einmal pro Integrationseintrag an. Ist die Adresse belegt, erhält das neue Dashboard eine freie Adresse. Deine Änderungen bleiben bei Updates und Neustarts erhalten. Auch wenn du die Option abschaltest oder die Integration entfernst, bleibt das Dashboard bestehen.
 
-Für eine neue Kopie, eine andere Sprache oder aktualisierte feste Bezeichnungen gibt es den manuellen Export unten. Bei einer unterbrochenen oder fehlgeschlagenen Erstellung erscheint ein Hinweis unter Reparaturen. Dann den Export verwenden; eine automatische Wiederholung ersetzt zum Schutz eigener Änderungen keinen möglicherweise bearbeiteten Inhalt. Ohne Lovelace bleibt der Export verfügbar. Die Erstellung sendet keine Wärmepumpenbefehle und ändert keine Cloud-Einstellungen.
+Wenn du das Dashboard gelöscht hast oder unter **Reparaturen** ein Fehler beim Erstellen erscheint, kannst du über den Export eine neue Kopie anlegen. Der Export funktioniert auch ohne Lovelace.
 
 ## Manueller Dashboard-Export
 
@@ -116,9 +116,17 @@ Der Export verwendet deine registrierten Entitäten einschließlich umbenannter 
 
 Das Umschalten setzt selbst keinen Wärmepumpenparameter und erhält die W600-Verbindung. Bestehende Installationen behalten ihre gespeicherte Auswahl. Fehlt der bisherige Schaltzustand, gilt wie in 0.4.0 **Ein**. Eine konfigurierte Auswahl wird nicht stillschweigend geändert.
 
-## Update, Sicherung, Rückkehr und Entfernen
+## Updates
 
-Vor Updates HA sichern, angepasste Dashboards exportieren und den alten Integrationsordner aufbewahren. [Änderungen](CHANGELOG.md) lesen, insbesondere die Automations-Zustandsänderungen in 0.5.1. Nur `/config/custom_components/heiko_w600` vollständig durch den neuen Ordner ersetzen und HA neu starten. Für normale Updates die Integration nicht löschen und erneut anlegen: Domain, Config-Entry-IDs und eindeutige Entitätskennungen bleiben erhalten.
+Erstelle ein Backup und sichere eigene Dashboards sowie den bisherigen Integrationsordner. Prüfe bei älteren Installationen die [Änderungen an Automationen ab 0.5.1](CHANGELOG.md).
+
+- **Marketplace** – Öffne **Einstellungen → Marketplace → Installiert → HEIKO W600** und wähle **Aktualisieren**.
+- **HACS** – Öffne HEIKO W600 in HACS und installiere das angebotene Update.
+- **ZIP** – Ersetze den Ordner `/config/custom_components/heiko_w600` vollständig durch die neue Version.
+
+Starte Home Assistant neu. Behalte den vorhandenen Eintrag unter **Geräte & Dienste** und prüfe dort die Version. Im Dashboard sollten wieder aktuelle Messwerte erscheinen.
+
+### Wiederherstellen und entfernen
 
 Zur Rückkehr den alten Integrationsordner und bei Bedarf das Dashboard wiederherstellen und HA neu starten. Bei ebenfalls zurückzunehmenden Konfigurationsänderungen das HA-Backup wiederherstellen. Zum Entfernen zuerst ein funktionierendes W600-Ziel wiederherstellen, falls der W600 diesen Listener benötigt. Anschließend Integration unter Geräte & Dienste entfernen, ihren Komponentenordner löschen und HA neu starten. Verweise in Dashboards und Automationen bereinigen. Das Entfernen setzt keine Wärmepumpenparameter zurück und löscht keine Herstellerdaten.
 
@@ -135,8 +143,8 @@ Zur Rückkehr den alten Integrationsordner und bei Bedarf das Dashboard wiederhe
 
 Für Support HA-Version, Integrationsversion und bekannte nicht identifizierende Modell-/Regler-/Firmwareangaben nennen. Im Integrationsmenü **Diagnosedaten herunterladen** verwenden. Diagnose lässt konfigurierte Adressen und Ports, Konto-/Gerätekennungen, Rohrahmen sowie tatsächliche Temperaturen und Parameterwerte weg. Enthalten sind Softwareversion, Datenalter, Feldzahlen und Verbindungs-/Cloud-Flags. Jeden Anhang vor Weitergabe prüfen. Keine Zugangsdaten, Rohmitschnitte, privaten Screenshots oder vollständigen Serien-/MAC-Nummern posten. Siehe [technische Prüfungen](docs/verification.de.md).
 
-## Installationswege, Marketplace und Lizenz
+## Projekt und Lizenz
 
-Der Marketplace benötigt weiterhin `hacs.json`. Über die Oberfläche haben wir 0.7.0 installiert. Für 0.7.1 haben wir die Archivverarbeitung in isolierten Home-Assistant-Instanzen geprüft und die Integration an der Anlage manuell installiert. Der Wechsel auf 0.7.1 über den Marketplace ist noch offen.
+[Technische Prüfungen](docs/verification.de.md) · [Entwicklung und Tests](docs/development.md) · [Herkunft des Codes](THIRD_PARTY_NOTICES.md) · [MIT-Lizenz](LICENSE)
 
-MIT-Lizenz; [LICENSE](LICENSE) und [Herkunftshinweise](THIRD_PARTY_NOTICES.md) nennen die ioBroker-Referenz. Das Projekt ist unabhängig vom Hersteller und behauptet keine Gerätezertifizierung. Für Entwicklung: [reproduzierbarer Build und Tests](docs/development.md).
+Unabhängiges Community-Projekt ohne Herstellerzertifizierung. Bei der Entwicklung kamen KI-Assistenten zum Einsatz.

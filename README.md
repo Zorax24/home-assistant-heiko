@@ -2,15 +2,15 @@
 
 # HEIKO W600 for Home Assistant
 
-**Vibe-coded:** This project was developed with AI coding assistants. Automated checks do not replace review or testing with your actual heat pump. See [verification and limitations](docs/verification.md).
+Connect a HEIKO heat pump to Home Assistant over your local network. The W600 module sends temperatures, operating states and settings directly to Home Assistant. The dashboard shows flow and return temperatures and lets you adjust the heating curve on supported controllers.
 
-A **custom integration**, not a Supervisor app/add-on. It receives W600 TCP data in Home Assistant, exposes measurements and the complete reference settings catalog, and can optionally relay the connection to MyHeatPump. No separate server process or cloud account login is required.
+Requires Home Assistant 2026.9.4 or later and a TCP connection from the W600 to Home Assistant. Local operation works without a cloud account. Enable forwarding to keep using MyHeatPump.
 
-**Release 0.7.1.** On one HEIKO Thermal 9 with W600, we verified live data and a reversible display backlight change. Each request showed `pending` until the controller reported the requested setting. Support for other parameters depends on the controller and firmware. See [verification and limitations](docs/verification.md).
+[Installation](#installation) · [Connect the heat pump](#connect-the-heat-pump) · [Updates](#updates) · [Troubleshooting](#troubleshooting-and-support)
 
-## Dashboard screenshots
+## Dashboard
 
-Actual Home Assistant Core 2026.9.4 interface with the 0.6.0 integration and its exported dashboard. **All values are simulated examples, not live device data or recommended settings.** Cloud forwarding is disabled in this isolated demo. Open the expandable images below to see the full settings and measurements views.
+Simulated readings in version 0.6.0 on Home Assistant 2026.9.4. Settings are examples only.
 
 ### Overview and controls
 
@@ -29,10 +29,6 @@ Actual Home Assistant Core 2026.9.4 interface with the 0.6.0 integration and its
 ![Measurements and diagnosis](docs/images/en-measurements.png)
 
 </details>
-
-## Languages
-
-English, German and Polish are included for setup, options, entity labels/choices, messages and dashboard exports. Home Assistant uses its system language for default entity names; explicit custom names are preserved. Choose `pl` in the `heiko_w600.export_dashboard` action for a Polish dashboard. Existing dashboards have static labels and are not replaced automatically. Translation files follow the [official HA mechanism](https://developers.home-assistant.io/docs/internationalization/custom_integration/).
 
 ## Installation
 
@@ -67,11 +63,11 @@ The final path is `/config/custom_components/heiko_w600/manifest.json`. Some edi
 
 The W600 opens the connection. `0.0.0.0` is never its destination; HA's web port `8123` is a different service. **Do not expose the listener to the internet.** The manufacturer reference endpoint is `www.myheatpump.com:18899`, configurable in setup. Check [network and W600 details](docs/network.md) if your module's settings differ, you use Docker/VPN, or no data arrives.
 
-Requirements: Home Assistant 2026.9.4 or newer (tested with 2026.9.4, 2026.11.0, 2026.12.2), a W600 using the reference TCP protocol, and a working LAN/VPN route. The ZIP method also requires access to the HA configuration directory. Controls remain unavailable until fresh validated settings arrive.
+Manual installation requires access to the configuration directory. Controls become available once the controller sends valid, up-to-date settings.
 
 ## Features and daily use
 
-- Flow/return, outdoor and hot-water temperatures, compressor and pump states, and further mapped measurements. Unknown, invalid and stale readings are not invented.
+- Flow, return, outdoor and hot water temperatures, plus compressor and pump states. Available readings depend on the equipment installed.
 - A catalog of **128 named settings**, including **125 writable controls** and three read-only version values. The installed entity count can vary with registry settings; it is not a compatibility guarantee.
 - Normal controls: power, operating mode, room and hot-water targets, heating-curve shifts. **All settings** also includes service and protection settings. These can affect frost protection, electrical loads, anti-legionella operation, valves, pumps and screed drying. Ask a qualified technician before changing them. Reference ranges do not prove a value is safe for your device.
 - **Request measurements / Request settings** send explicit read requests. They do not set a parameter.
@@ -81,6 +77,10 @@ Requirements: Home Assistant 2026.9.4 or newer (tested with 2026.9.4, 2026.11.0,
 The supported operating modes and the choice labels come from the catalog. Actual availability depends on the controller. This is not a `climate` thermostat integration and does not calculate COP or energy totals.
 
 Pump/compressor status uses **On/Off**. **Unavailable** means there is no fresh valid reading, not that the device is off. Function/enable switches describe permission to operate; they do not prove that heating or a pump is currently running. Existing exported dashboard labels are static; regenerate the export after an update to apply revised names. Explicit custom names are preserved.
+
+## Languages
+
+Setup, entity names and dashboards are available in English, German and Polish. Home Assistant uses the system language for default entity names and keeps custom names. Choose `en`, `de` or `pl` when exporting a dashboard in a different language.
 
 ## Automatic dashboard
 
@@ -116,9 +116,17 @@ The export reads your own entity registry, including renamed IDs. It skips disab
 
 Switching forwarding does not itself set a pump parameter. The W600 socket is preserved. Existing installations keep their saved state; missing legacy state means **on**, matching 0.4.0. Nothing silently changes a configured cloud choice.
 
-## Updates, backup, rollback and removal
+## Updates
 
-Before updates, back up HA, export any customized dashboard, and keep the previous component folder. Review [CHANGELOG](CHANGELOG.md), especially the 0.5.1 automation state changes. Replace only `/config/custom_components/heiko_w600` with the complete new folder and restart HA. Do not delete/re-add the integration for routine updates: domain, config-entry IDs and entity unique IDs remain unchanged.
+Back up Home Assistant and keep a copy of your dashboards and component folder. For older installations, review the [automation changes in 0.5.1](CHANGELOG.md).
+
+- **Marketplace** – Open **Settings → Marketplace → Installed → HEIKO W600** and select **Update**.
+- **HACS** – Open HEIKO W600 in HACS and install the available update.
+- **ZIP** – Replace the entire `/config/custom_components/heiko_w600` folder with the new version.
+
+Restart Home Assistant. Keep the existing entry under **Devices & services**, check its version and look for fresh readings on the dashboard.
+
+### Restore or remove the integration
 
 To roll back, restore the previous component folder (and dashboard if required), restart HA, and restore the HA backup if configuration changes also need reverting. To remove, first restore a working W600 destination if it depended on this listener, remove the integration in Devices & services, then remove its component folder and restart HA. Remove dashboard rows and automations that reference removed entities. Removing this integration does not undo pump parameters or delete manufacturer data.
 
@@ -135,8 +143,8 @@ To roll back, restore the previous component folder (and dashboard if required),
 
 For support, provide HA version, integration version, non-identifying model/controller/firmware details if known, and **Download diagnostics** from the integration menu. Diagnostics omit configured hosts, ports, account/device IDs, raw frames and actual temperatures/settings; they include software version, freshness ages/counts and connection/cloud flags. Review every attachment before sharing. Do not post credentials, raw traffic, screenshots with private details, or full serial/MAC addresses. See [technical details and verification](docs/verification.md).
 
-## Installation methods, Marketplace and license
+## Project and license
 
-Marketplace still requires `hacs.json`. The Marketplace UI installed 0.7.0. We tested 0.7.1 archive handling in isolated Home Assistant instances and installed the tested code manually on the live system. The Marketplace upgrade to 0.7.1 remains unverified.
+[Verification](docs/verification.md) · [Development and testing](docs/development.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [MIT license](LICENSE)
 
-MIT licensed. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) for the ioBroker reference provenance. This project is independent of the manufacturer and makes no device certification claim. Developers: [reproducible build and tests](docs/development.md).
+Independent community project without manufacturer certification. Developed with assistance from AI coding tools.

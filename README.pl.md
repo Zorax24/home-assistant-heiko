@@ -2,15 +2,15 @@
 
 # HEIKO W600 dla Home Assistant
 
-**Vibe-coded:** Projekt powstał z pomocą asystentów programowania opartych na AI. Automatyczne testy nie zastępują fachowej oceny ani sprawdzenia działania z rzeczywistą pompą ciepła.
+Moduł W600 pompy ciepła HEIKO przesyła temperatury, stany pracy i ustawienia bezpośrednio do Home Assistant. Panel pokazuje temperaturę zasilania i powrotu oraz pozwala zmienić krzywą grzewczą, jeśli sterownik obsługuje tę funkcję.
 
-To **niestandardowa integracja Home Assistant**, a nie dodatek Supervisor. Odbiera dane TCP z modułu W600, udostępnia pomiary i pełny katalog ustawień referencyjnych oraz opcjonalnie przekazuje połączenie do MyHeatPump. Nie wymaga osobnego procesu serwera ani logowania do konta chmurowego.
+Do pracy lokalnej wystarczy Home Assistant w wersji 2026.9.4 lub nowszej i połączenie TCP z modułu W600 do Home Assistant. Aby nadal korzystać z MyHeatPump, włącz przekazywanie danych.
 
-**Wydanie 0.7.1.** Na jednej pompie HEIKO Thermal 9 z modułem W600 sprawdziliśmy bieżące pomiary i zmianę czasu podświetlenia wyświetlacza. Oba zapisy zostały potwierdzone dopiero po odczytaniu żądanej wartości ze sterownika. Dostępność pozostałych parametrów zależy od sterownika i oprogramowania. [Zakres testów i ograniczenia](docs/verification.md).
+[Instalacja](#szybki-start-i-instalacja) · [Połączenie](#połączenie-z-pompą-ciepła) · [Aktualizacje](#aktualizacje) · [Pomoc](#rozwiązywanie-problemów)
 
-## Zrzuty ekranu panelu
+## Panel
 
-Rzeczywisty interfejs Home Assistant Core 2026.9.4 z integracją 0.6.0 i wyeksportowanym panelem. **Wszystkie wartości są symulowanymi przykładami, a nie danymi z rzeczywistego urządzenia ani zalecanymi ustawieniami.** Przekazywanie do chmury jest wyłączone w tej izolowanej demonstracji. Rozwiń obrazy poniżej, aby zobaczyć pełne widoki ustawień i pomiarów.
+Dane symulowane w wersji 0.6.0 na Home Assistant 2026.9.4. Ustawienia są przykładowe.
 
 ### Przegląd i sterowanie
 
@@ -73,7 +73,7 @@ Konfiguracja, opcje, nazwy encji, wartości wyboru, komunikaty, akcje i eksport 
 
 ## Funkcje i codzienna obsługa
 
-- Temperatury zasilania, powrotu, zewnętrzna i ciepłej wody, stany sprężarki i pomp oraz inne przypisane pomiary. Nieznane, nieprawidłowe i nieaktualne odczyty nie są zastępowane wymyślonymi wartościami.
+- Temperatura zasilania, powrotu, powietrza zewnętrznego i ciepłej wody oraz stany sprężarki i pomp. Dostępność pomiarów zależy od wyposażenia instalacji.
 - **128 nazwanych parametrów**, w tym **125 elementów umożliwiających zapis** i trzy wartości wersji tylko do odczytu. Liczba encji może zależeć od ustawień rejestru i nie jest gwarancją zgodności urządzenia.
 - Ustawienia codzienne: włączanie i wyłączanie, tryb pracy, zadana temperatura pomieszczenia i ciepłej wody oraz przesunięcie krzywej grzewczej.
 - Widok **Wszystkie ustawienia** obejmuje również parametry serwisowe i ochronne. Mogą wpływać na ochronę przed zamarzaniem, obciążenia elektryczne, dezynfekcję ciepłej wody, zawory, pompy i suszenie jastrychu. Przed zmianą skonsultuj się z wykwalifikowanym serwisantem. Zakres z katalogu nie dowodzi, że każda wartość jest bezpieczna dla Twojej instalacji.
@@ -119,9 +119,15 @@ Przełącznik przekazywania do MyHeatPump jest dostępny w panelu i wśród encj
 
 Zmiana przełącznika sama nie ustawia parametru pompy i zachowuje połączenie W600. Istniejące instalacje zachowują zapisany stan. Gdy stan ze starszej wersji nie istnieje, domyślnie przyjmowane jest **włączenie**, zgodnie z wersją 0.4.0. Zapisany wybór nie jest zmieniany bez wiedzy użytkownika.
 
-## Aktualizacje, kopie zapasowe i powrót do poprzedniej wersji
+## Aktualizacje
 
-Przed aktualizacją wykonaj kopię HA, wyeksportuj własne panele i zachowaj poprzedni folder integracji. Przeczytaj [historię zmian](CHANGELOG.md), zwłaszcza zmiany stanów używanych w automatyzacjach od 0.5.1. Zastąp tylko cały folder `/config/custom_components/heiko_w600` nową wersją i uruchom ponownie HA. Przy zwykłej aktualizacji nie usuwaj i nie dodawaj ponownie integracji: domena, identyfikatory konfiguracji i unikalne identyfikatory encji pozostają zachowane.
+Przed aktualizacją wykonaj kopię zapasową Home Assistant, paneli i folderu integracji. Sprawdź [zmiany w automatyzacjach od wersji 0.5.1](CHANGELOG.md).
+
+- **Marketplace** – Otwórz **Ustawienia → Marketplace → Zainstalowane → HEIKO W600** i wybierz **Aktualizuj**.
+- **HACS** – Zainstaluj aktualizację HEIKO W600 w HACS.
+- **ZIP** – Zastąp cały folder `/config/custom_components/heiko_w600` nową wersją.
+
+Uruchom ponownie Home Assistant. Zachowaj istniejący wpis w sekcji **Urządzenia i usługi**, sprawdź wersję i odczyty na panelu.
 
 Aby wrócić do poprzedniej wersji, przywróć wcześniejszy folder integracji oraz, jeśli potrzeba, panel, a następnie uruchom ponownie HA. Jeśli trzeba także cofnąć zmiany konfiguracji, przywróć kopię zapasową HA.
 
@@ -146,10 +152,8 @@ Podaj wersję HA, wersję integracji i znane informacje o modelu, sterowniku lub
 
 Przejrzyj każdy załącznik przed udostępnieniem. Nie publikuj haseł, tokenów, surowego ruchu sieciowego, zrzutów ekranu z prywatnymi danymi ani pełnych numerów seryjnych i adresów MAC.
 
-## Testy, Marketplace i licencja
+## Projekt i licencja
 
-Wersja 0.7.1 przeszła 66 testów jednostkowych i symulacyjnych oraz testy w Home Assistant Core 2026.9.4, 2026.11.0 i 2026.12.2. [Szczegóły testów](docs/verification.md).
+[Testy](docs/verification.md) · [Dokumentacja dla programistów](docs/development.md) · [Pochodzenie kodu](THIRD_PARTY_NOTICES.md) · [Licencja MIT](LICENSE)
 
-Marketplace nadal wymaga pliku `hacs.json`. W interfejsie Marketplace zainstalowaliśmy wersję 0.7.0. Obsługę archiwum 0.7.1 sprawdziliśmy w izolowanych instancjach Home Assistant. Na rzeczywistym urządzeniu integrację zainstalowaliśmy ręcznie. Aktualizacja do 0.7.1 przez Marketplace wymaga jeszcze weryfikacji.
-
-Licencja MIT: [LICENSE](LICENSE). [Informacje o pochodzeniu kodu](THIRD_PARTY_NOTICES.md) opisują referencyjny adapter ioBroker. Projekt jest niezależny od producenta i nie deklaruje certyfikacji urządzeń. Dla programistów: [powtarzalny proces budowania i testy — po angielsku](docs/development.md).
+Niezależny projekt społeczności bez certyfikacji producenta. W pracach nad kodem korzystano z pomocy narzędzi AI.
