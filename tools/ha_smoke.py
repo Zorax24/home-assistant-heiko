@@ -1,14 +1,17 @@
 """Isolated real-HA setup/translation test; no hardware or cloud endpoints."""
 from __future__ import annotations
 import asyncio
+from importlib.metadata import version
 import json
 import logging
 from pathlib import Path
 import shutil
+import socket
 import tempfile
 from types import MappingProxyType
 
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import frame
 from homeassistant.config_entries import ConfigEntries, ConfigEntry
 from homeassistant.setup import async_setup_component
 from homeassistant.helpers import entity_registry as er
@@ -30,26 +33,42 @@ async def main():
     recorder = BlockingWarningRecorder()
     logging.getLogger("homeassistant.util.loop").addHandler(recorder)
     with tempfile.TemporaryDirectory(prefix="heiko-isolated-") as folder:
-        shutil.copytree(ROOT / "custom_components", Path(folder) / "custom_components", ignore=shutil.ignore_patterns("__pycache__"))
         hass = HomeAssistant(folder)
+        if tuple(map(int, version("homeassistant").split(".")[:2])) < (2026, 11):
+            shutil.copytree(ROOT / "custom_components", Path(folder) / "custom_components",
+                            ignore=shutil.ignore_patterns("__pycache__"))
+        else:
+            from marketplace_install import install
+            await install(hass)
         hass.config.language = "en"
         hass.config_entries = ConfigEntries(hass, {})
+        frame.async_setup(hass)
         loader.async_setup(hass)
+        await hass.config_entries.async_initialize()
         await ar.async_load(hass)
         dr.async_setup(hass)
         await dr.async_load(hass)
         await er.async_load(hass)
-        entry = ConfigEntry(data={"listen_host":"127.0.0.1", "listen_port":0,
-                                  "upstream_host":"127.0.0.1", "upstream_port":1,
-                                  "stale_seconds":180, "upstream_enabled":False},
-                            options={}, domain=DOMAIN, title="HEIKO W600",
-                            unique_id="heiko_w600_single_instance", version=1, minor_version=1,
-                            source="user", discovery_keys=MappingProxyType({}), subentries_data=[])
         try:
             from homeassistant.components import lovelace
-            assert await lovelace.async_setup(hass, {"lovelace":{"mode":"storage"}})
+            assert await lovelace.async_setup(hass, {"lovelace":{"mode":"storage","resource_mode":"storage"}})
             assert await async_setup_component(hass, DOMAIN, {})
-            await hass.config_entries.async_add(entry)
+            with socket.socket() as sock:
+                sock.bind(("127.0.0.1", 0))
+                port = sock.getsockname()[1]
+            flow = hass.config_entries.flow
+            form = await flow.async_init(DOMAIN, context={"source": "user"})
+            assert form["type"] == "form", form
+            result = await flow.async_configure(form["flow_id"], {
+                "listen_host": "127.0.0.1", "listen_port": str(port),
+                "upstream_host": "127.0.0.1", "upstream_port": "1",
+                "stale_seconds": "180", "upstream_enabled": False, "auto_dashboard": True,
+            })
+            assert result["type"] == "create_entry", result
+            entry = result["result"]
+            assert entry.unique_id == "heiko_w600_single_instance"
+            duplicate = await flow.async_init(DOMAIN, context={"source": "user"})
+            assert duplicate["type"] == "abort" and duplicate["reason"] == "single_instance_allowed", duplicate
             await hass.async_block_till_done()
             coordinator = hass.data[DOMAIN][entry.entry_id]
             assert coordinator._server is not None
@@ -165,7 +184,7 @@ async def main():
             assert await hass.config_entries.async_unload(entry.entry_id)
             assert DOMAIN not in hass.data
             assert not blocking_warnings, "HEIKO caused blocking I/O during setup or export"
-            print(json.dumps({"ha_core":"2026.9.4","entities":len(entities),"languages":["en","de","pl"],"port_conflict":"passed","hardware_contact":False}))
+            print(json.dumps({"ha_core":version("homeassistant"),"entities":len(entities),"languages":["en","de","pl"],"port_conflict":"passed","hardware_contact":False}))
         finally:
             await hass.async_stop(force=True)
 

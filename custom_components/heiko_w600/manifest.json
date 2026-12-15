@@ -4,15 +4,21 @@
   "after_dependencies": [
     "lovelace"
   ],
+  "categories": [
+    "climate.heat_pumps_air_conditioning"
+  ],
   "codeowners": [
     "@Zorax24"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "documentation": "https://github.com/Zorax24/home-assistant-heiko",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/Zorax24/home-assistant-heiko/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.7.0"
+  "version": "0.7.1"
 }

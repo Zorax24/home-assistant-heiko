@@ -26,11 +26,11 @@ Downloads of HA diagnostics expose only allowlisted metadata: software version, 
 
 The sanitized repository was built with a file allowlist and a new Git history. Personal deployment notes, network diagrams, logs, screenshots, backups and old archives are not included. Local Gitleaks scanning is complemented by a custom private-data/path/address scan and manual source/document/archive review. A scanner is not a proof that no possible sensitive string exists; report any issue confidentially to the maintainer; do not include sensitive details in public issues.
 
-## HACS boundary and official sources
+## [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
-Single-integration structure and manifest metadata follow [HA manifest](https://developers.home-assistant.io/docs/creating_integration_manifest/) and [HACS integration requirements](https://www.hacs.dev/docs/publish/integration/). Localization follows [HA custom integration localization](https://developers.home-assistant.io/docs/internationalization/custom_integration/) and [backend localization](https://developers.home-assistant.io/docs/internationalization/core/).
+Marketplace still requires `hacs.json`. Tests cover archive extraction and loading in Home Assistant. GitHub sign-in and installation through the UI have not been tested.
 
-HACS installation has not been validated. Default-list inclusion and Home Assistant Brands submission are not completed. Review the current official requirements and complete an installation test before documenting HACS as supported. Manual release-ZIP installation is the supported path.
+Upgrading HEIKO 0.7.0 on Core 2026.9.4 to 0.7.1 on 2026.11.0 and 2026.12.2 preserved the config entry, all 176 entity IDs including a rename, and an edited dashboard. The test used isolated HA storage and a local source archive. It did not exercise HACS data migration or a physical heat pump.
 
 ## Automatic dashboard verification
 

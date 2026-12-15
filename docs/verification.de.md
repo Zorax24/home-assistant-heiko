@@ -26,11 +26,11 @@ Die herunterladbare HA-Diagnose enthält nur freigegebene Metadaten: Softwarever
 
 Das bereinigte Repository wurde aus einer Dateiauswahlliste mit neuer Git-Historie erstellt. Persönliche Deployment-Notizen, Netzwerkpläne, Protokolle, Screenshots, Sicherungen und alte Archive sind nicht enthalten. Lokales Gitleaks wird durch eigene Prüfungen auf private Angaben, Pfade und Adressen sowie manuelle Quellcode-/Dokument-/Archivprüfung ergänzt. Kein Scanner beweist das Fehlen aller denkbaren privaten Zeichenfolgen. Auffälligkeiten vertraulich an den Maintainer melden; sensible Angaben nicht in öffentliche Issues aufnehmen.
 
-## HACS-Grenze und offizielle Quellen
+## [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
-Einzelintegrationsstruktur und Metadaten folgen [HA-Manifest](https://developers.home-assistant.io/docs/creating_integration_manifest/) und [HACS-Anforderungen](https://www.hacs.dev/docs/publish/integration/). Übersetzungen folgen [HA-Custom-Integration-Übersetzungen](https://developers.home-assistant.io/docs/internationalization/custom_integration/) und [Backend-Übersetzungen](https://developers.home-assistant.io/docs/internationalization/core/).
+Der Marketplace benötigt weiterhin `hacs.json`. Die Tests prüfen das Entpacken und Laden in Home Assistant. Die Anmeldung bei GitHub und die Installation über die Oberfläche wurden nicht getestet.
 
-Eine HACS-Installation wurde noch nicht geprüft. Standardlistenaufnahme und Home Assistant Brands sind nicht abgeschlossen. Vor einer HACS-Installationszusage die aktuellen offiziellen Anforderungen prüfen und einen Installationstest durchführen. Unterstützt wird die manuelle Installation des Release-ZIPs.
+Der Wechsel von HEIKO 0.7.0 unter Core 2026.9.4 auf 0.7.1 unter 2026.11.0 und 2026.12.2 behielt den Konfigurationseintrag, alle 176 Entitäts-IDs einschließlich einer Umbenennung und ein bearbeitetes Dashboard. Getestet mit isoliertem HA-Speicher und lokalem Repository-Archiv, ohne HACS-Datenmigration oder Wärmepumpe.
 
 ## Automatische Dashboard-Erstellung
 

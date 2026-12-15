@@ -21,12 +21,17 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python tools/check_project.py
       - run: python build_package.py
-      - run: python tools/check_project.py --archive dist/heiko_w600-ha-0.7.0.zip
+      - run: python tools/check_project.py --archive dist/heiko_w600-ha-0.7.1.zip
       - run: |
-          cp dist/heiko_w600-ha-0.7.0.zip /tmp/heiko-first.zip
+          cp dist/heiko_w600-ha-0.7.1.zip /tmp/heiko-first.zip
           python build_package.py
-          cmp /tmp/heiko-first.zip dist/heiko_w600-ha-0.7.0.zip
+          cmp /tmp/heiko-first.zip dist/heiko_w600-ha-0.7.1.zip
   home-assistant:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ["2026.9.4", "2026.11.0", "2026.12.2"]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +39,6 @@ jobs:
         with:
           python-version: '3.14'
           cache: pip
-      - run: python -m pip install -r requirements-ha-test.txt
+      - run: python -m pip install "homeassistant==${{ matrix.core }}"
       - run: python tools/ha_smoke.py
       - run: python tools/ha_dashboard_smoke.py

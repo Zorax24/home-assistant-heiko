@@ -1,6 +1,6 @@
 # Development and reproducible release
 
-Use Python 3.14 (the HA smoke gate pins Core 2026.9.4). No infrastructure credentials or real device are needed. The unit suite uses standard-library unittest and explicit HA stubs. The real-HA smoke gate runs separately to prevent stubs masking HA API errors.
+Use Python 3.14 (CI tests Core 2026.9.4, 2026.11.0 and 2026.12.2). No infrastructure credentials or real device are needed. The unit suite uses standard-library unittest and explicit HA stubs. The real-HA smoke gate runs separately to prevent stubs masking HA API errors.
 
 ```sh
 python -m venv .venv
@@ -8,7 +8,7 @@ python -m venv .venv
 python -m unittest discover -s tests -v
 python tools/check_project.py
 python build_package.py
-python tools/check_project.py --archive dist/heiko_w600-ha-0.7.0.zip
+python tools/check_project.py --archive dist/heiko_w600-ha-0.7.1.zip
 ```
 
 For the isolated real-HA gate on Linux:
@@ -31,4 +31,4 @@ The initial sanitized export is separate from the original personal project; no 
 
 Catalog and protocol code provenance is in THIRD_PARTY_NOTICES.md. Preserve the catalog indices, bounds and numeric options when translating labels. Entity unique IDs are keyed by entry ID and catalog/protocol index, never translated. Internal select states are `option_<code>`; legacy German service-call labels remain accepted aliases. State-based user automations require the change documented in CHANGELOG.md.
 
-The included `hacs.json` and manifest are preparation metadata. HACS installation has not been validated; default-list inclusion and Home Assistant Brands submission are not completed. Keep the manual release-ZIP instructions until these gates have been verified.
+For the Marketplace tests, install `homeassistant==2026.11.0` or `homeassistant==2026.12.2` in a fresh environment and run both smoke scripts. The setup test uses Core's Marketplace classes to resolve, extract and check a local archive of Git-tracked files before running the user config flow. Stage new resources before testing. These internal APIs can change with Core. Keep [hacs.json](https://contributors.home-assistant.io/marketplace/reference/hacs-json/) at the root for both Marketplace and older HACS clients. The manual ZIP already contains the custom_components prefix, so leave zip_release disabled.

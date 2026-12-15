@@ -4,6 +4,7 @@ No frontend server, user login, heat pump, or manufacturer endpoint is used.
 """
 from __future__ import annotations
 import asyncio
+from importlib.metadata import version
 import copy
 import json
 from pathlib import Path
@@ -16,6 +17,7 @@ from unittest.mock import patch
 
 from homeassistant import loader
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import frame
 from homeassistant.config_entries import ConfigEntry, ConfigEntries
 from homeassistant.setup import async_setup_component
 from homeassistant.components import frontend, lovelace
@@ -35,19 +37,24 @@ async def fixture(folder, language="en", enabled=True, entry_id=None, collision=
     hass=HomeAssistant(folder)
     hass.config.language=language
     hass.config_entries=ConfigEntries(hass,{})
+    frame.async_setup(hass)
     loader.async_setup(hass)
+    await hass.config_entries.async_initialize()
     await ar.async_load(hass)
     dr.async_setup(hass)
     await dr.async_load(hass)
     await er.async_load(hass)
-    assert await lovelace.async_setup(hass,{"lovelace":{"mode":"storage"}})
+    assert await lovelace.async_setup(hass,{"lovelace":{"mode":"storage","resource_mode":"storage"}})
     if collision:
         frontend.async_register_built_in_panel(hass,"lovelace",frontend_url_path="heiko-heat-pump",sidebar_title="User dashboard")
     entry=ConfigEntry(data={"listen_host":"127.0.0.1","listen_port":0,"upstream_host":"127.0.0.1","upstream_port":1,"stale_seconds":180,"upstream_enabled":False,"auto_dashboard":enabled},
                       options={},domain=DOMAIN,title="HEIKO W600",unique_id="heiko_w600_single_instance",entry_id=entry_id,
                       version=1,minor_version=1,source="user",discovery_keys=MappingProxyType({}),subentries_data=[])
     assert await async_setup_component(hass,DOMAIN,{})
-    await hass.config_entries.async_add(entry)
+    if entry_id is None:
+        await hass.config_entries.async_add(entry)
+    else:
+        entry = hass.config_entries.async_get_known_entry(entry_id)
     await hass.async_block_till_done()
     assert hass.data[DOMAIN][entry.entry_id]._server is not None
     return hass,entry
@@ -172,6 +179,6 @@ async def main():
             assert len(heiko_paths(hass))==1
         finally:
             await hass.async_stop(force=True)
-    print(json.dumps({'ha_core':'2026.9.4','automatic_dashboard':'passed','languages':['en','de','pl'],'collision':'passed','edited_and_deleted':'preserved','cold_restart':'passed','opt_out':'passed','custom_entities':'passed','nonfatal_failures':'passed','hardware_contact':False}))
+    print(json.dumps({'ha_core':version('homeassistant'),'automatic_dashboard':'passed','languages':['en','de','pl'],'collision':'passed','edited_and_deleted':'preserved','cold_restart':'passed','opt_out':'passed','custom_entities':'passed','nonfatal_failures':'passed','hardware_contact':False}))
 
 if __name__=='__main__':asyncio.run(main())

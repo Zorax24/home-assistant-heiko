@@ -32,22 +32,20 @@ Rzeczywisty interfejs Home Assistant Core 2026.9.4 z integracją 0.6.0 i wyekspo
 
 ## Szybki start i instalacja
 
-### Dodaj repozytorium w HACS
+### Home Assistant od 2026.11 – Marketplace
 
-Repozytorium jest publiczne i można je dodać jako repozytorium niestandardowe. HACS musi być wcześniej zainstalowany. **Instalacja przez HACS nie została jeszcze przetestowana.** Zweryfikowany pakiet i ręczny sposób instalacji opisano poniżej.
+**HEIKO jest już zainstalowane przez HACS?** Przed aktualizacją Core wykonaj kopię zapasową. [Marketplace przejmuje HACS](https://www.hacs.xyz/docs/marketplace/), w tym własne repozytoria. Zachowaj instalację HEIKO i dotychczasowy wpis w urządzeniach i usługach.
 
-[![Otwórz repozytorium w HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Zorax24&repository=home-assistant-heiko&category=integration)
+**Nowa instalacja**
 
-Możesz też dodać adres ręcznie:
+1. Jako administrator otwórz **Ustawienia → Marketplace → Dodaj z linku**. Przeczytaj ostrzeżenie i połącz konto GitHub, gdy pojawi się prośba.
+2. Wpisz `https://github.com/Zorax24/home-assistant-heiko` i wybierz **Dodaj**. Jeśli pojawi się pytanie o typ, wybierz **Integracja**.
+3. Otwórz **HEIKO W600**, zainstaluj integrację i uruchom ponownie Home Assistant.
+4. [Skonfiguruj HEIKO W600](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) lub otwórz **Ustawienia → Urządzenia i usługi → Dodaj integrację**.
 
-1. Otwórz **HACS → ⋮ → Repozytoria niestandardowe**.
-2. Wklej `https://github.com/Zorax24/home-assistant-heiko`, wybierz kategorię **Integracja** i dodaj repozytorium.
-3. Otwórz **HEIKO W600**, pobierz integrację i uruchom ponownie Home Assistant.
-4. Otwórz **Ustawienia → Urządzenia i usługi → Dodaj integrację → HEIKO W600**.
+**Home Assistant od 2026.9.4 do 2026.10.x** – W **HACS → ⋮ → Repozytoria niestandardowe** dodaj ten sam adres jako integrację, pobierz HEIKO i kontynuuj od ponownego uruchomienia.
 
-Nie dodawaj repozytorium dodatków Supervisor. Ten sposób nie wymaga obecności projektu na domyślnej liście HACS, ale rzeczywisty test instalacji przez HACS pozostaje do wykonania.
-
-### Instalacja bez HACS — trzy kroki
+### Ręczna instalacja ZIP
 
 Najpierw utwórz kopię zapasową Home Assistant. Przy aktualizacji zachowaj również poprzedni folder integracji.
 
@@ -59,7 +57,7 @@ Plik manifestu powinien znajdować się pod ścieżką `/config/custom_component
 
 ## Połączenie z pompą ciepła
 
-Wymagania: Home Assistant od wersji 2026.9.4 (testowano z 2026.9.4), W600 korzystający z referencyjnego protokołu TCP oraz działające połączenie LAN lub VPN. Instalacja ZIP wymaga dostępu do katalogu konfiguracji HA.
+Wymagania: Home Assistant od wersji 2026.9.4 (testowano z 2026.9.4, 2026.11.0, 2026.12.2), W600 korzystający z referencyjnego protokołu TCP oraz działające połączenie LAN lub VPN. Instalacja ZIP wymaga dostępu do katalogu konfiguracji HA.
 
 1. Podczas konfiguracji integracji pozostaw adres nasłuchiwania `0.0.0.0` i port TCP `8899`, jeżeli port jest wolny. Świadomie wybierz, czy chcesz przekazywać dane do MyHeatPump.
 2. W istniejącej konfiguracji klienta TCP modułu W600 ustaw **adres Home Assistant osiągalny z sieci LAN lub VPN modułu** oraz port `8899` albo inny wybrany port. Przed zmianą zapisz poprzedni adres i port docelowy W600.
@@ -148,10 +146,10 @@ Podaj wersję HA, wersję integracji i znane informacje o modelu, sterowniku lub
 
 Przejrzyj każdy załącznik przed udostępnieniem. Nie publikuj haseł, tokenów, surowego ruchu sieciowego, zrzutów ekranu z prywatnymi danymi ani pełnych numerów seryjnych i adresów MAC.
 
-## Testy, HACS i licencja
+## Testy, Marketplace i licencja
 
 Pakiet 0.7.0 przeszedł 65 automatycznych testów jednostkowe i symulacyjne, testy w izolowanym Home Assistant Core 2026.9.4, kontrolę struktury archiwum oraz lokalną kontrolę danych prywatnych. Testy obejmują trzy języki, eksport panelu, zapisywanie opcji chmury i błędy zajętego portu. To nie jest dodatkowy test wszystkich funkcji na fizycznej pompie. [Dokładny zakres i ograniczenia — po angielsku](docs/verification.md).
 
-**Obsługiwany sposób instalacji to ręczna instalacja ZIP.** Repozytorium zawiera `hacs.json` i ma strukturę zgodną z [wymaganiami HACS dla integracji](https://www.hacs.dev/docs/publish/integration/). **Instalacja przez HACS nie została zweryfikowana.** Projekt nie został dodany do domyślnej listy HACS ani Home Assistant Brands. Same metadane i poprawny test Hassfest nie potwierdzają instalacji przez HACS.
+Marketplace nadal wymaga pliku `hacs.json`. Testy obejmują rozpakowanie i uruchomienie integracji w Home Assistant. Logowanie do GitHub i instalacja przez interfejs nie były testowane.
 
 Licencja MIT: [LICENSE](LICENSE). [Informacje o pochodzeniu kodu](THIRD_PARTY_NOTICES.md) opisują referencyjny adapter ioBroker. Projekt jest niezależny od producenta i nie deklaruje certyfikacji urządzeń. Dla programistów: [powtarzalny proces budowania i testy — po angielsku](docs/development.md).

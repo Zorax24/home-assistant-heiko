@@ -36,22 +36,20 @@ Deutsch, Englisch und Polnisch sind für Einrichtung, Optionen, Entitätsnamen/A
 
 ## Installation
 
-### Repository in HACS hinzufügen
+### Home Assistant ab 2026.11 – Marketplace
 
-Das Repository ist öffentlich und kann als benutzerdefiniertes Repository hinzugefügt werden. HACS muss bereits installiert sein. **Eine Installation über HACS wurde noch nicht getestet.** Das geprüfte Paket und der manuelle ZIP-Weg stehen unten.
+**Schon über HACS installiert?** Vor dem Core-Update ein Backup erstellen. Der [Marketplace übernimmt HACS](https://www.hacs.xyz/docs/marketplace/) einschließlich eigener Repositories. HEIKO installiert lassen und den bestehenden Eintrag unter Geräte & Dienste behalten.
 
-[![Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Zorax24&repository=home-assistant-heiko&category=integration)
+**Neuinstallation**
 
-Alternativ von Hand hinzufügen:
+1. Als Administrator **Einstellungen → Marketplace → Über Link hinzufügen** öffnen. Den Sicherheitshinweis lesen und GitHub auf Aufforderung verbinden.
+2. `https://github.com/Zorax24/home-assistant-heiko` eingeben und **Hinzufügen** wählen. Falls nach dem Typ gefragt wird, **Integration** auswählen.
+3. **HEIKO W600** öffnen, installieren und Home Assistant neu starten.
+4. [HEIKO W600 einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) oder **Einstellungen → Geräte & Dienste → Integration hinzufügen** öffnen.
 
-1. **HACS → ⋮ → Benutzerdefinierte Repositories** öffnen.
-2. `https://github.com/Zorax24/home-assistant-heiko` einfügen, **Integration** wählen und **Hinzufügen** drücken.
-3. **HEIKO W600** öffnen, herunterladen und Home Assistant neu starten.
-4. **Einstellungen → Geräte & Dienste → Integration hinzufügen → HEIKO W600** öffnen.
+**Home Assistant 2026.9.4 bis 2026.10.x** – In HACS unter **⋮ → Benutzerdefinierte Repositories** dieselbe URL als Integration hinzufügen, HEIKO herunterladen und mit dem Neustart fortfahren.
 
-Kein Supervisor-Add-on-Repository hinzufügen. Für den benutzerdefinierten Weg ist keine HACS-Standardlistenaufnahme nötig. Eine tatsächliche HACS-Installation muss trotzdem noch geprüft werden.
-
-### Jetzt ohne HACS installieren — drei Schritte
+### Manuelle ZIP-Installation
 
 Vorher Home Assistant sichern. Bei einem Update zusätzlich den bisherigen Integrationsordner aufbewahren.
 
@@ -69,7 +67,7 @@ Danach liegt die Datei unter `/config/custom_components/heiko_w600/manifest.json
 
 Der W600 baut die Verbindung auf. `0.0.0.0` ist niemals seine Zieladresse; HA-Webport `8123` gehört zu einem anderen Dienst. **Den Listener nicht ins Internet freigeben.** Das konfigurierbare Hersteller-Referenzziel lautet `www.myheatpump.com:18899`. Bei abweichenden Modul-Einstellungen, Docker/VPN oder fehlenden Daten helfen die [Netzwerk- und W600-Details](docs/network.de.md).
 
-Voraussetzungen: Home Assistant ab 2026.9.4 (geprüft mit 2026.9.4), ein W600 mit dem Referenz-TCP-Protokoll und eine funktionierende LAN-/VPN-Route. Für die ZIP-Installation ist zusätzlich Dateizugriff auf das HA-Konfigurationsverzeichnis nötig. Bedienelemente werden erst mit aktuellen, geprüften Einstellungen verfügbar.
+Voraussetzungen: Home Assistant ab 2026.9.4 (geprüft mit 2026.9.4, 2026.11.0, 2026.12.2), ein W600 mit dem Referenz-TCP-Protokoll und eine funktionierende LAN-/VPN-Route. Für die ZIP-Installation ist zusätzlich Dateizugriff auf das HA-Konfigurationsverzeichnis nötig. Bedienelemente werden erst mit aktuellen, geprüften Einstellungen verfügbar.
 
 ## Funktionen und tägliche Bedienung
 
@@ -137,8 +135,8 @@ Zur Rückkehr den alten Integrationsordner und bei Bedarf das Dashboard wiederhe
 
 Für Support HA-Version, Integrationsversion und bekannte nicht identifizierende Modell-/Regler-/Firmwareangaben nennen. Im Integrationsmenü **Diagnosedaten herunterladen** verwenden. Diagnose lässt konfigurierte Adressen und Ports, Konto-/Gerätekennungen, Rohrahmen sowie tatsächliche Temperaturen und Parameterwerte weg. Enthalten sind Softwareversion, Datenalter, Feldzahlen und Verbindungs-/Cloud-Flags. Jeden Anhang vor Weitergabe prüfen. Keine Zugangsdaten, Rohmitschnitte, privaten Screenshots oder vollständigen Serien-/MAC-Nummern posten. Siehe [technische Prüfungen](docs/verification.de.md).
 
-## Installationswege, HACS und Lizenz
+## Installationswege, Marketplace und Lizenz
 
-**Die manuelle ZIP-Installation ist der unterstützte Installationsweg.** Das Installationspaket eines Releases verwenden und den drei Schritten oben folgen. Das Repository enthält `hacs.json` und folgt den [HACS-Strukturanforderungen für Integrationen](https://www.hacs.dev/docs/publish/integration/). **Eine Installation über HACS wurde noch nicht geprüft.** Die Aufnahme in die HACS-Standardliste und Home Assistant Brands ist nicht abgeschlossen. Metadaten und ein erfolgreicher Hassfest-Test allein belegen keine HACS-Installationsunterstützung.
+Der Marketplace benötigt weiterhin `hacs.json`. Die Tests prüfen das Entpacken und Laden in Home Assistant. Die Anmeldung bei GitHub und die Installation über die Oberfläche wurden nicht getestet.
 
 MIT-Lizenz; [LICENSE](LICENSE) und [Herkunftshinweise](THIRD_PARTY_NOTICES.md) nennen die ioBroker-Referenz. Das Projekt ist unabhängig vom Hersteller und behauptet keine Gerätezertifizierung. Für Entwicklung: [reproduzierbarer Build und Tests](docs/development.md).

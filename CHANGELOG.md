@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 (unreleased)
+
+- Document Marketplace installation and automatic HACS handover in English, German and Polish.
+- Add heat pump and local network metadata. Keep the existing domain, entity IDs and minimum Core version.
+- Test Marketplace archive extraction, configuration, duplicate prevention and persisted dashboard reloads across Core versions.
+
 ## 0.7.0
 
 - Automatically create one separate, editable sidebar dashboard after entity setup, in the HA system language (English, German or Polish; other languages fall back to English).
