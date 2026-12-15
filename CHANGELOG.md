@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.7.1 (unreleased)
+## 0.7.1 (2026-12-15)
+
+- Show `pending` for each write until a fresh settings response confirms the requested value. A second request can no longer inherit the previous confirmation.
 
 - Document Marketplace installation and automatic HACS handover in English, German and Polish.
 - Add heat pump and local network metadata. Keep the existing domain, entity IDs and minimum Core version.

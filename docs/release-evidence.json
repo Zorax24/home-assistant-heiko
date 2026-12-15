@@ -1,7 +1,7 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "source_baseline": "complete 0.4.0; source files verified against its installation archive",
-  "unit_loopback_tests": 65,
+  "unit_loopback_tests": 66,
   "local_real_ha_core": "2026.9.4",
   "real_ha_registered_entities": 176,
   "translations": [
@@ -40,19 +40,34 @@
   "fresh_checkout": "GitHub CI runs the unit, real HA, package and privacy gates from fresh checkouts; see commit-specific Actions results",
   "github_ci": {
     "verification": "See successful checks for the release tag and its commit",
-    "url": "https://github.com/Zorax24/home-assistant-heiko/actions"
+    "url": "https://github.com/Zorax24/home-assistant-heiko/actions",
+    "core_versions": [
+      "2026.9.4",
+      "2026.11.0",
+      "2026.12.2"
+    ]
   },
   "physical_hardware_test": true,
-  "production_changes": false,
+  "production_changes": true,
   "hacs_install": "not validated; default-list inclusion and Brands submission not completed",
   "brands_submission": false,
   "install_archive": {
     "files": 28,
-    "sha256": "0bfaf1ff5b4e20ca55d0d6402bd17572b1c60433fd377bd5e4de8e2f446b4a6b",
+    "sha256": "5f6a01ab0a9bbf07bab96d22275535618ce43bb9e0296481a8d8d92cf672164b",
     "reproducible_from_fresh_checkout": "Checked by release CI"
   },
   "hassfest": "Official Home Assistant hassfest action is required by release CI",
-  "physical_hardware_evidence": {
+  "local_frontend_verification": {
+    "ha_core": "2026.9.4",
+    "method": "Chromium browser with separate loopback-only demo; synthetic data; no production system or heat pump",
+    "scope": [
+      "automatically registered Heat pump sidebar link",
+      "automatically created Overview view with actual integration entities",
+      "All settings view with service warning",
+      "Measurements and diagnosis view"
+    ]
+  },
+  "previous_hardware_evidence": {
     "date": "2026-10-02",
     "device": "HEIKO Thermal 9 with W600",
     "scope": [
@@ -73,14 +88,21 @@
     "source": "Reviewed local live-test report, final parameter comparison and Home Assistant history; private exports excluded",
     "release_0_7_0_archive_hardware_acceptance": "not performed"
   },
-  "local_frontend_verification": {
-    "ha_core": "2026.9.4",
-    "method": "Chromium browser with separate loopback-only demo; synthetic data; no production system or heat pump",
+  "physical_hardware_evidence": {
+    "device": "HEIKO Thermal 9 with W600",
+    "installed_integration_version": "0.7.1",
+    "runtime_commit": "8767f127b6969fab0acfd8f183ba0191b57af85c",
+    "core": "2026.12.2",
+    "installation": "manual",
     "scope": [
-      "automatically registered Heat pump sidebar link",
-      "automatically created Overview view with actual integration entities",
-      "All settings view with service warning",
-      "Measurements and diagnosis view"
+      "restart and preservation of 176 entity IDs",
+      "display backlight change and restoration, each pending until matching readback",
+      "128 reported settings unchanged after restoration"
+    ],
+    "limitations": [
+      "one installation",
+      "other writes not tested for this version",
+      "Marketplace UI installed 0.7.0 only"
     ]
   }
 }

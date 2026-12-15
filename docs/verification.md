@@ -10,7 +10,7 @@ Only the W600 reference framing/controller family is targeted. A physical test i
 
 Local-mode CMD01/CMD02 acknowledgements, cloud toggling, socket preservation, reconnect, command serialization, CMD05 writes followed by CMD07 and a new matching CMD02, stale values, CRC failures and identity mismatch are covered using synthetic frames and loopback servers. Parameter tests do not actuate hardware. A timeout after sending a write does not mean the device rejected it.
 
-English/German/Polish translation key parity, catalog choice coverage, custom entity IDs, disabled/other-entry exclusion, package structure/content, deterministic archive build and source privacy gates are tested. CI includes a fresh checkout and a separate real Home Assistant Core 2026.9.4 smoke check, with local loopback only and forwarding disabled. Unit tests use small HA stubs; neither layer substitutes for physical commissioning. CI and release results are visible under the repository Actions tab. See [release evidence](release-evidence.json) for completed gates of this release.
+English/German/Polish translation key parity, catalog choice coverage, custom entity IDs, disabled/other-entry exclusion, package structure/content, deterministic archive build and source privacy gates are tested. CI includes a fresh checkout and a separate real Home Assistant Core 2026.9.4 / 2026.11.0 / 2026.12.2 smoke check, with local loopback only and forwarding disabled. Unit tests use small HA stubs; neither layer substitutes for physical commissioning. CI and release results are visible under the repository Actions tab. See [release evidence](release-evidence.json) for completed gates of this release.
 
 ## Physical test evidence
 
@@ -26,9 +26,13 @@ Downloads of HA diagnostics expose only allowlisted metadata: software version, 
 
 The sanitized repository was built with a file allowlist and a new Git history. Personal deployment notes, network diagrams, logs, screenshots, backups and old archives are not included. Local Gitleaks scanning is complemented by a custom private-data/path/address scan and manual source/document/archive review. A scanner is not a proof that no possible sensitive string exists; report any issue confidentially to the maintainer; do not include sensitive details in public issues.
 
+## Hardware check for 0.7.1
+
+On one HEIKO Thermal 9 with W600, Core 2026.12.2 loaded the manually installed integration after restart with all 176 entity IDs preserved. We changed the display backlight timeout from five to three minutes and back. Both requests entered `pending` and reached `confirmed` only after a matching settings readback. All 128 reported parameter values matched their initial values after restoration. This test covers one controller and one writable parameter.
+
 ## [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
-Marketplace still requires `hacs.json`. Tests cover archive extraction and loading in Home Assistant. GitHub sign-in and installation through the UI have not been tested.
+Marketplace still requires `hacs.json`. The Marketplace UI installed 0.7.0. We tested 0.7.1 archive handling in isolated Home Assistant instances and installed the tested code manually on the live system. The Marketplace upgrade to 0.7.1 remains unverified.
 
 Upgrading HEIKO 0.7.0 on Core 2026.9.4 to 0.7.1 on 2026.11.0 and 2026.12.2 preserved the config entry, all 176 entity IDs including a rename, and an edited dashboard. The test used isolated HA storage and a local source archive. It did not exercise HACS data migration or a physical heat pump.
 

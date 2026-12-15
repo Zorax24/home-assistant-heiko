@@ -6,7 +6,7 @@
 
 A **custom integration**, not a Supervisor app/add-on. It receives W600 TCP data in Home Assistant, exposes measurements and the complete reference settings catalog, and can optionally relay the connection to MyHeatPump. No separate server process or cloud account login is required.
 
-**Release: 0.7.0.** **Physical communication and selected writes have been confirmed on a HEIKO Thermal 9 with W600:** live measurements, a mode change with fresh settings readback, and a subsequent heat-pump response were observed. This confirms the tested functions on one installation; it is not acceptance of every parameter or a separate hardware test of the 0.7.0 package. The catalog originates from a HEIKO ioBroker adapter; this is not a manufacturer-certified compatibility list. Do not assume another controller or firmware supports every parameter. See [verification and limitations](docs/verification.md).
+**Release 0.7.1.** On one HEIKO Thermal 9 with W600, we verified live data and a reversible display backlight change. Each request showed `pending` until the controller reported the requested setting. Support for other parameters depends on the controller and firmware. See [verification and limitations](docs/verification.md).
 
 ## Dashboard screenshots
 
@@ -53,7 +53,7 @@ English, German and Polish are included for setup, options, entity labels/choice
 
 Make a Home Assistant backup first. If updating, keep the previous component folder.
 
-1. [Download the installation ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.0/heiko_w600-ha-0.7.0.zip) and extract it.
+1. [Download the installation ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.1/heiko_w600-ha-0.7.1.zip) and extract it.
 2. Copy its `custom_components/heiko_w600` folder into `/config/custom_components/` on your Home Assistant host.
 3. Restart Home Assistant, then click [Add HEIKO W600](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) or use **Settings → Devices & services → Add integration**.
 
@@ -137,6 +137,6 @@ For support, provide HA version, integration version, non-identifying model/cont
 
 ## Installation methods, Marketplace and license
 
-Marketplace still requires `hacs.json`. Tests cover archive extraction and loading in Home Assistant. GitHub sign-in and installation through the UI have not been tested.
+Marketplace still requires `hacs.json`. The Marketplace UI installed 0.7.0. We tested 0.7.1 archive handling in isolated Home Assistant instances and installed the tested code manually on the live system. The Marketplace upgrade to 0.7.1 remains unverified.
 
 MIT licensed. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) for the ioBroker reference provenance. This project is independent of the manufacturer and makes no device certification claim. Developers: [reproducible build and tests](docs/development.md).

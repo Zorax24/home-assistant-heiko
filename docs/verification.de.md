@@ -10,7 +10,7 @@ Ziel ist ausschließlich die Reglerfamilie mit W600-Referenzprotokoll. Ein physi
 
 Lokale CMD01-/CMD02-Bestätigungen, Cloud-Umschaltung, Erhalt der W600-Verbindung, Wiederverbindung, Befehlsserialisierung, CMD05-Schreiben mit anschließendem CMD07 und neuer passender CMD02-Antwort, Datenalter, CRC-Fehler und falsche Geräteidentität werden mit synthetischen Rahmen und Loopback-Servern geprüft. Parametertests betätigen keine Hardware. Ein Zeitablauf nach dem Senden beweist nicht, dass das Gerät den Wert abgelehnt hat.
 
-Deutsch-/Englisch-/Polnisch-Schlüsselgleichheit, vollständige Katalog-Auswahlübersetzungen, angepasste Entitäts-IDs, Ausschluss deaktivierter/fremder Einträge, Paketstruktur/-inhalt, reproduzierbarer Archivbau und Datenschutzprüfungen werden automatisiert geprüft. CI verwendet einen frischen Checkout und getrennt einen Smoke-Test mit echtem HA Core 2026.9.4, nur lokalem Loopback und abgeschalteter Weiterleitung. Unit-Tests verwenden kleine HA-Attrappen. Beide Ebenen ersetzen keine physische Inbetriebnahme. CI-Ergebnisse stehen im Actions-Bereich; [Release-Nachweise](release-evidence.json) nennen abgeschlossene Prüfungen dieser Version.
+Deutsch-/Englisch-/Polnisch-Schlüsselgleichheit, vollständige Katalog-Auswahlübersetzungen, angepasste Entitäts-IDs, Ausschluss deaktivierter/fremder Einträge, Paketstruktur/-inhalt, reproduzierbarer Archivbau und Datenschutzprüfungen werden automatisiert geprüft. CI verwendet einen frischen Checkout und getrennt einen Smoke-Test mit echtem HA Core 2026.9.4 / 2026.11.0 / 2026.12.2, nur lokalem Loopback und abgeschalteter Weiterleitung. Unit-Tests verwenden kleine HA-Attrappen. Beide Ebenen ersetzen keine physische Inbetriebnahme. CI-Ergebnisse stehen im Actions-Bereich; [Release-Nachweise](release-evidence.json) nennen abgeschlossene Prüfungen dieser Version.
 
 ## Nachweis des echten Hardwaretests
 
@@ -26,9 +26,13 @@ Die herunterladbare HA-Diagnose enthält nur freigegebene Metadaten: Softwarever
 
 Das bereinigte Repository wurde aus einer Dateiauswahlliste mit neuer Git-Historie erstellt. Persönliche Deployment-Notizen, Netzwerkpläne, Protokolle, Screenshots, Sicherungen und alte Archive sind nicht enthalten. Lokales Gitleaks wird durch eigene Prüfungen auf private Angaben, Pfade und Adressen sowie manuelle Quellcode-/Dokument-/Archivprüfung ergänzt. Kein Scanner beweist das Fehlen aller denkbaren privaten Zeichenfolgen. Auffälligkeiten vertraulich an den Maintainer melden; sensible Angaben nicht in öffentliche Issues aufnehmen.
 
+## Hardwaretest für 0.7.1
+
+Auf einer HEIKO Thermal 9 mit W600 blieben nach manueller Installation und Neustart von Core 2026.12.2 alle 176 Entitäts-IDs erhalten. Wir stellten die Displaybeleuchtung von fünf auf drei Minuten und wieder zurück. Beide Aufträge zeigten zunächst „Warte auf Bestätigung“ und erst nach passender Rücklesung „Bestätigt“. Danach entsprachen alle 128 gemeldeten Parameter wieder den Ausgangswerten. Dieser Test umfasst einen Regler und einen Schreibparameter.
+
 ## [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
-Der Marketplace benötigt weiterhin `hacs.json`. Die Tests prüfen das Entpacken und Laden in Home Assistant. Die Anmeldung bei GitHub und die Installation über die Oberfläche wurden nicht getestet.
+Der Marketplace benötigt weiterhin `hacs.json`. Über die Oberfläche haben wir 0.7.0 installiert. Für 0.7.1 haben wir die Archivverarbeitung in isolierten Home-Assistant-Instanzen geprüft und die Integration an der Anlage manuell installiert. Der Wechsel auf 0.7.1 über den Marketplace ist noch offen.
 
 Der Wechsel von HEIKO 0.7.0 unter Core 2026.9.4 auf 0.7.1 unter 2026.11.0 und 2026.12.2 behielt den Konfigurationseintrag, alle 176 Entitäts-IDs einschließlich einer Umbenennung und ein bearbeitetes Dashboard. Getestet mit isoliertem HA-Speicher und lokalem Repository-Archiv, ohne HACS-Datenmigration oder Wärmepumpe.
 

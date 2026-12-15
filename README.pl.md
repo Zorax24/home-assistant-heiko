@@ -6,7 +6,7 @@
 
 To **niestandardowa integracja Home Assistant**, a nie dodatek Supervisor. Odbiera dane TCP z modułu W600, udostępnia pomiary i pełny katalog ustawień referencyjnych oraz opcjonalnie przekazuje połączenie do MyHeatPump. Nie wymaga osobnego procesu serwera ani logowania do konta chmurowego.
 
-**Wydanie: 0.7.0.** Rzeczywista komunikacja i wybrane operacje zapisu zostały potwierdzone na jednej pompie HEIKO Thermal 9 z W600: odczyt aktualnych pomiarów, zmiana trybu z potwierdzeniem przez ponowny odczyt ustawień i późniejsza reakcja pompy. Nie oznacza to sprawdzenia wszystkich parametrów ani osobnego testu sprzętowego pakietu 0.7.0. Katalog pochodzi z adaptera HEIKO dla ioBroker i nie jest listą zgodności certyfikowaną przez producenta. Inne sterowniki i wersje oprogramowania mogą nie obsługiwać wszystkich parametrów. [Szczegóły testów i ograniczenia — po angielsku](docs/verification.md).
+**Wydanie 0.7.1.** Na jednej pompie HEIKO Thermal 9 z modułem W600 sprawdziliśmy bieżące pomiary i zmianę czasu podświetlenia wyświetlacza. Oba zapisy zostały potwierdzone dopiero po odczytaniu żądanej wartości ze sterownika. Dostępność pozostałych parametrów zależy od sterownika i oprogramowania. [Zakres testów i ograniczenia](docs/verification.md).
 
 ## Zrzuty ekranu panelu
 
@@ -49,7 +49,7 @@ Rzeczywisty interfejs Home Assistant Core 2026.9.4 z integracją 0.6.0 i wyekspo
 
 Najpierw utwórz kopię zapasową Home Assistant. Przy aktualizacji zachowaj również poprzedni folder integracji.
 
-1. [Pobierz instalacyjny plik ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.0/heiko_w600-ha-0.7.0.zip) i rozpakuj go.
+1. [Pobierz instalacyjny plik ZIP](https://github.com/Zorax24/home-assistant-heiko/releases/download/v0.7.1/heiko_w600-ha-0.7.1.zip) i rozpakuj go.
 2. Skopiuj zawarty w nim folder `custom_components/heiko_w600` do `/config/custom_components/` na urządzeniu z Home Assistant.
 3. Uruchom ponownie Home Assistant, a następnie kliknij [Dodaj HEIKO W600](https://my.home-assistant.io/redirect/config_flow_start/?domain=heiko_w600) lub otwórz **Ustawienia → Urządzenia i usługi → Dodaj integrację**.
 
@@ -148,8 +148,8 @@ Przejrzyj każdy załącznik przed udostępnieniem. Nie publikuj haseł, tokenó
 
 ## Testy, Marketplace i licencja
 
-Pakiet 0.7.0 przeszedł 65 automatycznych testów jednostkowe i symulacyjne, testy w izolowanym Home Assistant Core 2026.9.4, kontrolę struktury archiwum oraz lokalną kontrolę danych prywatnych. Testy obejmują trzy języki, eksport panelu, zapisywanie opcji chmury i błędy zajętego portu. To nie jest dodatkowy test wszystkich funkcji na fizycznej pompie. [Dokładny zakres i ograniczenia — po angielsku](docs/verification.md).
+Wersja 0.7.1 przeszła 66 testów jednostkowych i symulacyjnych oraz testy w Home Assistant Core 2026.9.4, 2026.11.0 i 2026.12.2. [Szczegóły testów](docs/verification.md).
 
-Marketplace nadal wymaga pliku `hacs.json`. Testy obejmują rozpakowanie i uruchomienie integracji w Home Assistant. Logowanie do GitHub i instalacja przez interfejs nie były testowane.
+Marketplace nadal wymaga pliku `hacs.json`. W interfejsie Marketplace zainstalowaliśmy wersję 0.7.0. Obsługę archiwum 0.7.1 sprawdziliśmy w izolowanych instancjach Home Assistant. Na rzeczywistym urządzeniu integrację zainstalowaliśmy ręcznie. Aktualizacja do 0.7.1 przez Marketplace wymaga jeszcze weryfikacji.
 
 Licencja MIT: [LICENSE](LICENSE). [Informacje o pochodzeniu kodu](THIRD_PARTY_NOTICES.md) opisują referencyjny adapter ioBroker. Projekt jest niezależny od producenta i nie deklaruje certyfikacji urządzeń. Dla programistów: [powtarzalny proces budowania i testy — po angielsku](docs/development.md).
