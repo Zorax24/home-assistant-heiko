@@ -544,9 +544,36 @@ class HeikoRuntimeTests(unittest.IsolatedAsyncioTestCase):
         await writer.drain()
         await asyncio.wait_for(task, 2)
         self.assertEqual(self.coordinator.settings["setting_000"], 0.0)
+        self.assertEqual(self.coordinator.data["last_write_result"], "confirmed")
         self.assertNotIn(bytes([0x55, 0xAA]), self.forwarded_to_upstream)
         writer.close()
         await writer.wait_closed()
+
+    async def test_new_target_never_inherits_previous_confirmation(self):
+        reader, writer = await self._connect_w600()
+        try:
+            writer.write(make_frame("unit_to_cloud", 2, make_settings_payload()))
+            await writer.drain()
+            await wait_until(lambda: self.coordinator.is_settings_fresh)
+            self.coordinator.last_write_result = "confirmed"
+            self.coordinator.last_write_index = 0
+            self.coordinator.last_write_value = 1.0
+            self.coordinator._publish()
+            task = asyncio.create_task(self.coordinator.async_write_parameter(0, 0))
+            try:
+                await asyncio.wait_for(reader.read(512), 2)
+                await wait_until(lambda: self.coordinator.last_write_value == 0.0)
+                self.assertEqual(self.coordinator.data["last_write_result"], "pending")
+                # An unrelated coordinator refresh must not confirm the new target.
+                self.coordinator._publish()
+                self.assertEqual(self.coordinator.data["last_write_result"], "pending")
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+            self.assertEqual(self.coordinator.data["last_write_result"], "aborted")
+        finally:
+            writer.close()
+            await writer.wait_closed()
 
     async def test_upstream_write_blocks_local_write_until_settings_reply(self) -> None:
         _reader, writer = await self._connect_w600()

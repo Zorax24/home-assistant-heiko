@@ -222,6 +222,7 @@
         "name": "Last setting change",
         "state": {
           "none": "No change requested",
+          "pending": "Awaiting confirmation",
           "confirmed": "Confirmed",
           "unconfirmed": "Not confirmed; outcome unknown",
           "aborted": "Aborted; check current value"

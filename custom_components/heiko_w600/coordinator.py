@@ -471,6 +471,8 @@ class HeikoCoordinator(DataUpdateCoordinator):
             self.last_write_value = float(value)
             self._pending_write = (index, float(value), generation, sequence, future)
             try:
+                self.last_write_result = "pending"
+                self._publish()
                 writer.write(build_command_frame(context, 0x05, payload))
                 await writer.drain()
                 await asyncio.sleep(0.75)
@@ -485,7 +487,7 @@ class HeikoCoordinator(DataUpdateCoordinator):
             except (OSError, ConnectionError, asyncio.TimeoutError) as err:
                 self.last_write_result = "unconfirmed"
                 raise HomeAssistantError(translation_domain=DOMAIN, translation_key="write_unconfirmed") from err
-            except HomeAssistantError:
+            except (HomeAssistantError, asyncio.CancelledError):
                 self.last_write_result = "aborted"
                 raise
             finally:

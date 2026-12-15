@@ -222,6 +222,7 @@
         "name": "Letzte Einstellungsänderung",
         "state": {
           "none": "Noch keine Änderung angefordert",
+          "pending": "Warte auf Bestätigung",
           "confirmed": "Bestätigt",
           "unconfirmed": "Nicht bestätigt; Ergebnis unbekannt",
           "aborted": "Abgebrochen; aktuellen Wert prüfen"

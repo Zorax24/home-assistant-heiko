@@ -30,7 +30,7 @@ class HeikoBridgeSensor(CoordinatorEntity, SensorEntity):
             from homeassistant.components.sensor import SensorDeviceClass
             self._attr_device_class = SensorDeviceClass.ENUM
             self._attr_options = (["stopped", "waiting", "measurements_stale", "settings_stale", "fresh"]
-                                  if key == "connection_state" else ["none", "confirmed", "unconfirmed", "aborted"])
+                                  if key == "connection_state" else ["none", "pending", "confirmed", "unconfirmed", "aborted"])
         self._attr_unique_id = f"{entry_id}_{key}"
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry_id)}, name="HEIKO W600")
 

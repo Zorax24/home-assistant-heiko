@@ -222,6 +222,7 @@
         "name": "Ostatnia zmiana ustawienia",
         "state": {
           "none": "Nie zlecono zmiany",
+          "pending": "Oczekiwanie na potwierdzenie",
           "confirmed": "Potwierdzono",
           "unconfirmed": "Nie potwierdzono; wynik nieznany",
           "aborted": "Przerwano; sprawdź aktualną wartość"
